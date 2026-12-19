@@ -96,7 +96,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Fix mobile lazy-looking animations & heavy GPU blur */
         @media (max-width: 768px) {
             .animate-section,
             .pkg-card.pkg-enter {
@@ -117,7 +116,6 @@
             }
         }
 
-        /* Restored Original Component & Modal Styles */
         .pkg-card {
             position: relative;
             transition: transform 0.25s var(--ease-bounce), border-color 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -181,7 +179,6 @@
             100% { transform: scale(1); }
         }
 
-        /* Modal Backdrop & Panel */
         .modal-backdrop {
             opacity: 0;
             pointer-events: none;
@@ -201,7 +198,6 @@
             opacity: 1;
         }
 
-        /* Floating Chat Window */
         #chat-window {
             opacity: 0;
             transform: translateY(16px) scale(0.95);
@@ -229,7 +225,6 @@
             40% { transform: translateY(-4px); opacity: 1; }
         }
 
-        /* Enhanced Username Input & Avatar Preview Animations */
         #roblox-username {
             transition: transform 0.2s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
         }
@@ -253,14 +248,8 @@
             box-shadow: 0 10px 24px -12px rgba(16, 185, 129, 0.32);
         }
         @keyframes avatarSlideIn {
-            0% {
-                opacity: 0;
-                transform: translateY(-8px) scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(-8px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         #avatar-img.avatar-pop {
             animation: avatarPop 0.4s var(--ease-bounce) forwards;
@@ -771,7 +760,7 @@
         </div>
     </div>
 
-    <!-- 16+ AGE WARNING MODAL (Shows before QR code payment) -->
+    <!-- 16+ AGE WARNING MODAL -->
     <div id="age-warning-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between">
@@ -891,7 +880,6 @@
             const handle = document.getElementById('avatar-handle');
             const status = document.getElementById('avatar-status');
 
-            // Subtle glow animation while typing
             inputEl.classList.add('typing-pulse');
             clearTimeout(typingPulseTimer);
             typingPulseTimer = setTimeout(() => inputEl.classList.remove('typing-pulse'), 450);
@@ -1075,7 +1063,7 @@
 
         function startCountdown() {
             if (countdownInterval) clearInterval(countdownInterval);
-            let timeLeft = 600; // 10 minutes
+            let timeLeft = 600;
             const timerEl = document.getElementById('countdown-timer');
             const updateTimer = () => {
                 const mins = Math.floor(timeLeft / 60);
@@ -1108,7 +1096,6 @@
                 return;
             }
 
-            // Reset checkbox and show the 16+ Important Warning pop-up first
             const ageConfirm = document.getElementById('age-confirm-checkbox');
             if (ageConfirm) ageConfirm.checked = false;
             openModal('age-warning-modal');
@@ -1127,7 +1114,6 @@
             const usernameInput = document.getElementById('roblox-username');
             const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
 
-            // Reset modal state to Step 1 (Payment Form)
             document.getElementById('payment-step-form').classList.remove('hidden');
             const rec = document.getElementById('payment-step-receipt');
             rec.classList.add('hidden');
@@ -1136,17 +1122,13 @@
             document.getElementById('pay-modal-title').textContent = 'Complete Payment';
             document.getElementById('pay-modal-subtitle').innerHTML = 'Expires in <span id="countdown-timer">10:00</span>';
 
-            // Populate order details
             document.getElementById('modal-username').textContent = '@' + user;
             document.getElementById('modal-robux').textContent = `${selectedAmount.toLocaleString()} Robux`;
             document.getElementById('modal-total').textContent = formatPHP(selectedAmount * RATE_PER_ROBUX);
             document.getElementById('qr-method-label').textContent = selectedPayment;
             document.getElementById('payment-qr-img').src = PAYMENT_QR[selectedPayment] || 'gcash-qr.jpg';
 
-            // Reset screenshot upload state
             removeScreenshot();
-
-            // Open payment modal with QR code and start timer
             openModal('payment-modal');
             startCountdown();
         }
@@ -1221,10 +1203,35 @@
                             }
                         }
                     });
-                    const text = result.data.text || '';
-                    const refMatch = text.match(/\b(\d{4}\s?\d{3}\s?\d{6}|\d{10,15}|[A-Z0-9]{10,16})\b/);
-                    if (refMatch) {
-                        detectedRefNumber = refMatch[0].replace(/\s+/g, '');
+                    const rawText = result.data.text || '';
+                    const upperText = rawText.toUpperCase();
+                    let foundRef = '';
+
+                    // 1. Check for labeled Reference ID / Ref No. (best for Maya & GCash)
+                    const labelMatch = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{7,22})/i);
+                    if (labelMatch && labelMatch[1]) {
+                        const candidate = labelMatch[1].split('\n')[0].replace(/[\s\-]/g, '');
+                        if (candidate.length >= 8 && candidate.length <= 20 && /\d/.test(candidate)) {
+                            foundRef = candidate;
+                        }
+                    }
+
+                    // 2. Fallback: GCash 13-digit numeric (e.g. 1234 567 890123) or Maya hyphenated/alphanumeric ID
+                    if (!foundRef) {
+                        const gcashMatch = upperText.match(/\b(\d{4}\s?\d{3}\s?\d{6}|\d{10,15})\b/);
+                        const mayaMatch = upperText.match(/\b([A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3})\b/);
+                        const genericAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,18}\b/);
+                        if (gcashMatch) {
+                            foundRef = gcashMatch[1].replace(/\s+/g, '');
+                        } else if (mayaMatch) {
+                            foundRef = mayaMatch[1].replace(/[\s\-]/g, '');
+                        } else if (genericAlphaNum) {
+                            foundRef = genericAlphaNum[0];
+                        }
+                    }
+
+                    if (foundRef) {
+                        detectedRefNumber = foundRef;
                         statusText.textContent = 'Reference No. detected!';
                         statusText.className = 'text-[11px] font-semibold text-emerald-600 mt-0.5';
                         badge.textContent = `✓ Ref No: ${detectedRefNumber}`;
