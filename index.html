@@ -863,6 +863,7 @@
         let isScanningOCR = false;
         let hasRenderedPackages = false;
         let isAdminOnline = true;
+        let packageStock = {}; // true = in stock, false = sold out
 
         function formatPHP(val) {
             return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1000,16 +1001,20 @@
         function renderPackages() {
             const grid = document.getElementById('packages-grid');
             grid.innerHTML = ROBUX_PACKAGES.map((amount, idx) => {
-                const isSel = amount === selectedAmount;
+                const isSoldOut = packageStock[amount] === false;
+                const isSel = amount === selectedAmount && !isSoldOut;
                 const price = formatPHP(amount * RATE_PER_ROBUX);
                 const enterClass = !hasRenderedPackages ? 'pkg-enter' : '';
                 const delayStyle = !hasRenderedPackages ? `style="animation-delay:${idx * 0.035}s"` : '';
                 return `
-                    <button type="button" onclick="selectPackage(${amount})" ${delayStyle} class="pkg-card ${enterClass} ${isSel ? 'selected' : ''} rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-center space-y-1.5">
-                        <span class="pkg-check absolute top-2 right-2 w-5 h-5 rounded-full bg-royal-600 text-white text-[10px] font-bold flex items-center justify-center shadow">✓</span>
+                    <button type="button" ${isSoldOut ? 'disabled' : `onclick="selectPackage(${amount})"`} ${delayStyle} class="pkg-card ${enterClass} ${isSel ? 'selected' : ''} ${isSoldOut ? 'opacity-50 grayscale cursor-not-allowed' : ''} rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-center space-y-1.5">
+                        ${isSoldOut
+                            ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold shadow">SOLD OUT</span>`
+                            : `<span class="pkg-check absolute top-2 right-2 w-5 h-5 rounded-full bg-royal-600 text-white text-[10px] font-bold flex items-center justify-center shadow">✓</span>`
+                        }
                         ${robuxCoinSvg()}
                         <div class="text-sm font-extrabold text-navy-900">${amount.toLocaleString()} Robux</div>
-                        <div class="text-xs font-extrabold text-royal-600">${price}</div>
+                        <div class="text-xs font-extrabold ${isSoldOut ? 'text-rose-600' : 'text-royal-600'}">${isSoldOut ? 'Out of Stock' : price}</div>
                     </button>
                 `;
             }).join('');
@@ -1017,6 +1022,7 @@
         }
 
         function selectPackage(amount) {
+            if (packageStock[amount] === false) return;
             selectedAmount = amount;
             renderPackages();
             updateSummary(true);
@@ -1686,6 +1692,10 @@
                 if (data.ok && typeof data.status === 'string') {
                     isAdminOnline = data.status.toLowerCase() === 'online';
                     applyAdminStatus();
+                }
+                if (data.ok && data.stock && typeof data.stock === 'object') {
+                    packageStock = data.stock;
+                    renderPackages();
                 }
             } catch (e) {}
         }
