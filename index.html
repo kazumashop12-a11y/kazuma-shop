@@ -822,8 +822,6 @@
                     <p id="login-error" class="hidden text-[11px] font-bold text-rose-600"></p>
                 </div>
                 <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Continue with Gmail</button>
-            </div>
-                <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Sign In with Gmail</button>
                 <p class="text-[10px] text-slate-500 text-center">Tanging valid <strong>@gmail.com</strong> address lang ang tinatanggap.</p>
             </div>
             <div id="login-account-view" class="hidden p-5 space-y-3 text-center">
@@ -1099,24 +1097,47 @@
                 initGoogleSignIn();
             }
         }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('open');
+        }
+
+        function closePaymentModal() {
+            closeModal('payment-modal');
+            if (typeof countdownInterval !== 'undefined' && countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+        }
         function decodeJwtResponse(token) {
             const base64Url = token.split('.')[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+            let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
+            const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+            const jsonPayload = new TextDecoder().decode(bytes);
             return JSON.parse(jsonPayload);
         }
 
         function handleGoogleCredential(response) {
             try {
+                if (!response || !response.credential) {
+                    throw new Error('No credential received');
+                }
                 const payload = decodeJwtResponse(response.credential);
                 const email = String(payload.email || '').toLowerCase();
-                if (!email) return;
+                if (!email) {
+                    throw new Error('No email in Google response');
+                }
                 currentUserEmail = email;
                 localStorage.setItem('kazuma_user_email', email);
                 document.getElementById('nav-account-label').textContent = (payload.given_name || email.split('@')[0]);
                 closeModal('login-modal');
                 openToast(`Welcome, ${payload.given_name || email.split('@')[0]}! ✓`);
             } catch (e) {
+                console.error('Google Sign-In Error:', e);
                 openToast('Google Sign-In failed. Try again.');
             }
         }
