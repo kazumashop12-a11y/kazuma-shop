@@ -1054,6 +1054,161 @@
             }
         }
 
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            let timeLeft = 600; // 10 minutes
+            const timerEl = document.getElementById('countdown-timer');
+            const updateTimer = () => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                if (timerEl) timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    closePaymentModal();
+                    openToast('Payment session expired. Please try again.');
+                }
+                timeLeft--;
+            };
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+        }
+
+        function openPaymentModal() {
+            const usernameInput = document.getElementById('roblox-username');
+            const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
+            const ageConfirm = document.getElementById('age-confirm-checkbox');
+
+            if (!user) {
+                openToast('Paki-enter muna ang Roblox username mo.');
+                if (usernameInput) usernameInput.focus();
+                return;
+            }
+            if (ageConfirm && !ageConfirm.checked) {
+                openToast('Paki-check muna ang 16+ confirmation box.');
+                ageConfirm.focus();
+                return;
+            }
+
+            // Reset modal state to Step 1 (Payment Form)
+            document.getElementById('payment-step-form').classList.remove('hidden');
+            const rec = document.getElementById('payment-step-receipt');
+            rec.classList.add('hidden');
+            rec.classList.remove('receipt-animate');
+
+            document.getElementById('pay-modal-title').textContent = 'Complete Payment';
+            document.getElementById('pay-modal-subtitle').innerHTML = 'Expires in <span id="countdown-timer">10:00</span>';
+
+            // Populate order details
+            document.getElementById('modal-username').textContent = '@' + user;
+            document.getElementById('modal-robux').textContent = `${selectedAmount.toLocaleString()} Robux`;
+            document.getElementById('modal-total').textContent = formatPHP(selectedAmount * RATE_PER_ROBUX);
+            document.getElementById('qr-method-label').textContent = selectedPayment;
+            document.getElementById('payment-qr-img').src = PAYMENT_QR[selectedPayment] || 'gcash-qr.jpg';
+
+            // Reset screenshot upload state
+            removeScreenshot();
+
+            // Open modal and start timer
+            openModal('payment-modal');
+            startCountdown();
+        }
+
+        function saveQrCode() {
+            const src = PAYMENT_QR[selectedPayment] || 'gcash-qr.jpg';
+            const link = document.createElement('a');
+            link.href = src;
+            link.download = `kazuma-shop-${selectedPayment.toLowerCase()}-qr.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            openToast(`Downloading ${selectedPayment} QR code...`);
+        }
+
+        function removeScreenshot() {
+            uploadedScreenshotFile = null;
+            detectedRefNumber = '';
+            isScanningOCR = false;
+            const input = document.getElementById('ss-file-input');
+            if (input) input.value = '';
+
+            document.getElementById('ss-dropzone').classList.remove('hidden');
+            document.getElementById('ss-preview-box').classList.add('hidden');
+            document.getElementById('ocr-detected-badge').classList.add('hidden');
+
+            const btn = document.getElementById('submit-order-btn');
+            btn.disabled = true;
+            btn.textContent = 'Upload Screenshot to Continue';
+            btn.className = 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-sm transition cursor-not-allowed';
+        }
+
+        async function handleScreenshotUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedScreenshotFile = file;
+            detectedRefNumber = '';
+            isScanningOCR = true;
+
+            const previewBox = document.getElementById('ss-preview-box');
+            const dropzone = document.getElementById('ss-dropzone');
+            const img = document.getElementById('ss-preview-img');
+            const nameEl = document.getElementById('ss-file-name');
+            const statusText = document.getElementById('ocr-status-text');
+            const progressBar = document.getElementById('ocr-progress-bar');
+            const badge = document.getElementById('ocr-detected-badge');
+            const btn = document.getElementById('submit-order-btn');
+
+            dropzone.classList.add('hidden');
+            previewBox.classList.remove('hidden');
+            badge.classList.add('hidden');
+            nameEl.textContent = file.name;
+            statusText.textContent = 'Scanning receipt for Reference No...';
+            statusText.className = 'text-[11px] font-semibold text-royal-600 mt-0.5';
+            progressBar.style.width = '15%';
+
+            btn.disabled = true;
+            btn.textContent = 'Scanning Receipt...';
+            btn.className = 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-sm transition cursor-not-allowed';
+
+            const reader = new FileReader();
+            reader.onload = e => { img.src = e.target.result; };
+            reader.readAsDataURL(file);
+
+            try {
+                if (window.Tesseract) {
+                    const result = await Tesseract.recognize(file, 'eng', {
+                        logger: m => {
+                            if (m.status === 'recognizing text') {
+                                progressBar.style.width = Math.max(20, Math.round(m.progress * 100)) + '%';
+                            }
+                        }
+                    });
+                    const text = result.data.text || '';
+                    const refMatch = text.match(/\b(\d{4}\s?\d{3}\s?\d{6}|\d{10,15}|[A-Z0-9]{10,16})\b/);
+                    if (refMatch) {
+                        detectedRefNumber = refMatch[0].replace(/\s+/g, '');
+                        statusText.textContent = 'Reference No. detected!';
+                        statusText.className = 'text-[11px] font-semibold text-emerald-600 mt-0.5';
+                        badge.textContent = `✓ Ref No: ${detectedRefNumber}`;
+                        badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                        badge.classList.remove('hidden');
+                    } else {
+                        statusText.textContent = 'Screenshot ready (manual verification).';
+                        statusText.className = 'text-[11px] font-semibold text-amber-600 mt-0.5';
+                    }
+                }
+            } catch (e) {
+                statusText.textContent = 'Screenshot ready (manual verification).';
+                statusText.className = 'text-[11px] font-semibold text-amber-600 mt-0.5';
+            } finally {
+                progressBar.style.width = '100%';
+                isScanningOCR = false;
+                btn.disabled = false;
+                btn.textContent = 'Submit Order';
+                btn.className = 'w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition shadow-lg cursor-pointer';
+            }
+        }
+
         function decodeJwtResponse(token) {
             const base64Url = token.split('.')[1];
             let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
