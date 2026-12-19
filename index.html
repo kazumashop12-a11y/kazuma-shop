@@ -229,6 +229,47 @@
             40% { transform: translateY(-4px); opacity: 1; }
         }
 
+        /* Enhanced Username Input & Avatar Preview Animations */
+        #roblox-username {
+            transition: transform 0.2s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        #roblox-username:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35), 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        #roblox-username.typing-pulse {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16), 0 10px 22px -10px rgba(37, 99, 235, 0.35);
+        }
+
+        #avatar-preview {
+            transition: transform 0.3s var(--ease-spring), opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        #avatar-preview.avatar-slide-in {
+            animation: avatarSlideIn 0.38s var(--ease-spring) forwards;
+        }
+        #avatar-preview.avatar-verified {
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            box-shadow: 0 10px 24px -12px rgba(16, 185, 129, 0.32);
+        }
+        @keyframes avatarSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        #avatar-img.avatar-pop {
+            animation: avatarPop 0.4s var(--ease-bounce) forwards;
+        }
+        @keyframes avatarPop {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
         body.dark-mode {
             background:
                 radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14) 0%, transparent 40%),
@@ -448,19 +489,6 @@
                         Ready for Robux delivery
                     </div>
                 </div>
-            </div>
-
-            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
-                <div class="flex items-start gap-2 text-xs text-amber-900">
-                    <span class="text-sm leading-none shrink-0 mt-0.5">⚠️</span>
-                    <p class="font-medium leading-snug">
-                        <strong>Important Warning:</strong> Ang Roblox account mo ay dapat <strong>16+ years old</strong> para makapag-send kami ng Robux sa account mo.
-                    </p>
-                </div>
-                <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
-                    <input id="age-confirm-checkbox" type="checkbox" class="w-4 h-4 rounded border-amber-400 text-royal-600 focus:ring-royal-500/40 cursor-pointer" />
-                    <span class="text-[11px] font-bold text-amber-950">Confirm: 16+ years old na ang Roblox account ko.</span>
-                </label>
             </div>
         </section>
 
@@ -743,6 +771,31 @@
         </div>
     </div>
 
+    <!-- 16+ AGE WARNING MODAL (Shows before QR code payment) -->
+    <div id="age-warning-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between">
+                <h3 class="font-extrabold text-sm flex items-center gap-1.5">⚠️ Important Warning</h3>
+                <button type="button" onclick="closeModal('age-warning-modal')" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 font-medium leading-relaxed">
+                    Ang Roblox account mo ay dapat <strong>16+ years old</strong> para makapag-send kami ng Robux sa account mo.
+                </div>
+
+                <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input id="age-confirm-checkbox" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-amber-400 text-royal-600 focus:ring-royal-500/40 cursor-pointer shrink-0" />
+                    <span class="text-xs font-bold text-slate-700 leading-snug">Confirm: 16+ years old na ang Roblox account ko.</span>
+                </label>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('age-warning-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">Cancel</button>
+                    <button type="button" onclick="confirmAgeAndProceed()" class="flex-1 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition shadow-sm">Confirm & Show QR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Help Center Chat Widget -->
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 pointer-events-none">
         <div id="chat-window" class="w-[330px] sm:w-[360px] rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col" style="height: 440px;">
@@ -804,7 +857,7 @@
         const GAS_CHAT_URL = 'https://script.google.com/macros/s/AKfycby5g78ZNiv-2__OI5uXwFttQOktcoD8MUryrxRz_zN3ujAF-fiCiiU5Dv9ZOW1WjrVVPg/exec';
         const GOOGLE_CLIENT_ID = '1075154070186-652d0cbkv2hv7uckln6cpgt7dfm9r2ou.apps.googleusercontent.com';
 
-        const ROBUX_PACKAGES = [50, 100, 150, 200, 300, 400, 500, 600, 800, 1000];
+        const ROBUX_PACKAGES = [50, 100, 200, 300, 400, 500, 600, 800, 1000];
         const PAYMENT_QR = {
             GCash: 'gcash-qr.jpg',
             Maya: 'maya-qr.jpg'
@@ -827,8 +880,10 @@
         }
 
         let avatarDebounce = null;
+        let typingPulseTimer = null;
         function handleUsernameInput() {
-            const val = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
+            const inputEl = document.getElementById('roblox-username');
+            const val = inputEl.value.trim().replace(/^@/, '');
             const preview = document.getElementById('avatar-preview');
             const img = document.getElementById('avatar-img');
             const initial = document.getElementById('avatar-initial');
@@ -836,17 +891,30 @@
             const handle = document.getElementById('avatar-handle');
             const status = document.getElementById('avatar-status');
 
+            // Subtle glow animation while typing
+            inputEl.classList.add('typing-pulse');
+            clearTimeout(typingPulseTimer);
+            typingPulseTimer = setTimeout(() => inputEl.classList.remove('typing-pulse'), 450);
+
             clearTimeout(avatarDebounce);
 
             if (val.length < 3) {
                 preview.classList.add('hidden');
-                preview.classList.remove('flex');
+                preview.classList.remove('flex', 'avatar-slide-in', 'avatar-verified');
+                img.classList.remove('avatar-pop');
                 return;
             }
 
-            preview.classList.remove('hidden');
+            const wasHidden = preview.classList.contains('hidden');
+            preview.classList.remove('hidden', 'avatar-verified');
             preview.classList.add('flex');
+            if (wasHidden) {
+                preview.classList.remove('avatar-slide-in');
+                void preview.offsetWidth;
+                preview.classList.add('avatar-slide-in');
+            }
             img.classList.add('hidden');
+            img.classList.remove('avatar-pop');
             initial.classList.remove('hidden');
             initial.textContent = val[0].toUpperCase();
             displayName.textContent = val;
@@ -872,18 +940,22 @@
                         img.src = data.avatarUrl;
                         img.onload = () => {
                             img.classList.remove('hidden');
+                            img.classList.add('avatar-pop');
                             initial.classList.add('hidden');
                         };
+                        preview.classList.add('avatar-verified');
                         displayName.textContent = data.displayName || val;
                         handle.textContent = '@' + (data.username || val);
                         status.className = 'text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5';
                         status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Roblox Account ✓';
                     } else {
+                        preview.classList.remove('avatar-verified');
                         status.className = 'text-[10px] font-bold text-rose-600 flex items-center gap-1 mt-0.5';
                         const errDetail = data.error ? `Error: ${data.error}` : (data.notFound ? 'Account not found — paki-check ang spelling' : 'Could not verify (try again)');
                         status.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${errDetail}`;
                     }
                 } catch (e) {
+                    preview.classList.remove('avatar-verified');
                     status.className = 'text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5';
                     status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready for Robux delivery';
                 }
@@ -1021,20 +1093,39 @@
         }
 
         function openPaymentModal() {
+            if (!currentUserEmail) {
+                openToast('Mag-login muna bago bumili ng Robux!');
+                openModal('login-modal');
+                return;
+            }
+
             const usernameInput = document.getElementById('roblox-username');
             const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
-            const ageConfirm = document.getElementById('age-confirm-checkbox');
 
             if (!user) {
                 openToast('Paki-enter muna ang Roblox username mo.');
                 if (usernameInput) usernameInput.focus();
                 return;
             }
-            if (ageConfirm && !ageConfirm.checked) {
+
+            // Reset checkbox and show the 16+ Important Warning pop-up first
+            const ageConfirm = document.getElementById('age-confirm-checkbox');
+            if (ageConfirm) ageConfirm.checked = false;
+            openModal('age-warning-modal');
+        }
+
+        function confirmAgeAndProceed() {
+            const ageConfirm = document.getElementById('age-confirm-checkbox');
+            if (!ageConfirm || !ageConfirm.checked) {
                 openToast('Paki-check muna ang 16+ confirmation box.');
-                ageConfirm.focus();
+                if (ageConfirm) ageConfirm.focus();
                 return;
             }
+
+            closeModal('age-warning-modal');
+
+            const usernameInput = document.getElementById('roblox-username');
+            const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
 
             // Reset modal state to Step 1 (Payment Form)
             document.getElementById('payment-step-form').classList.remove('hidden');
@@ -1055,7 +1146,7 @@
             // Reset screenshot upload state
             removeScreenshot();
 
-            // Open modal and start timer
+            // Open payment modal with QR code and start timer
             openModal('payment-modal');
             startCountdown();
         }
