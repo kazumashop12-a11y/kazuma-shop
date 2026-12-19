@@ -6,6 +6,7 @@
     <title>kazuma.shop - Robux Top Up</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -434,10 +435,10 @@
 
             <!-- Right: Admin Status, Dark Mode & Login -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <button type="button" id="admin-status-btn" onclick="toggleAdminStatus()" title="Click to toggle Online / Offline" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 hover:bg-emerald-500/30 font-bold text-[11px] transition flex items-center gap-1.5 shrink-0">
+                <div id="admin-status-btn" title="Store Status (controlled by Admin via Google Sheet)" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 font-bold text-[11px] flex items-center gap-1.5 shrink-0 select-none">
                     <span id="admin-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span id="admin-status-text">Online</span>
-                </button>
+                </div>
                 <button type="button" id="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="Toggle dark mode" title="Dark / Light Mode" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center transition shrink-0">
                     <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
                     <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.73 0l-.7-.7M6.34 6.34l-.7-.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -507,14 +508,32 @@
 
             <!-- Live Avatar Preview Placeholder -->
             <div id="avatar-preview" class="hidden items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div id="avatar-initial" class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-500 to-navy-800 text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">K</div>
+                <div class="relative w-11 h-11 rounded-full bg-gradient-to-br from-royal-500 to-navy-800 text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+                    <span id="avatar-initial">K</span>
+                    <img id="avatar-img" src="" alt="Roblox Avatar" class="hidden w-full h-full object-cover" />
+                </div>
                 <div class="leading-tight min-w-0">
-                    <div id="avatar-handle" class="text-sm font-extrabold text-navy-900 truncate">@kazuma</div>
-                    <div class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+                    <div id="avatar-display-name" class="text-sm font-extrabold text-navy-900 truncate">kazuma</div>
+                    <div id="avatar-handle" class="text-[11px] font-semibold text-slate-500 truncate">@kazuma</div>
+                    <div id="avatar-status" class="text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Ready for Robux delivery
                     </div>
                 </div>
+            </div>
+
+            <!-- 16+ Account Age Warning & Confirmation -->
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+                <div class="flex items-start gap-2 text-xs text-amber-900">
+                    <span class="text-sm leading-none shrink-0 mt-0.5">⚠️</span>
+                    <p class="font-medium leading-snug">
+                        <strong>Important Warning:</strong> Ang Roblox account mo ay dapat <strong>16+ years old</strong> para makapag-send kami ng Robux sa account mo.
+                    </p>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+                    <input id="age-confirm-checkbox" type="checkbox" class="w-4 h-4 rounded border-amber-400 text-royal-600 focus:ring-royal-500/40 cursor-pointer" />
+                    <span class="text-[11px] font-bold text-amber-950">Confirm: 16+ years old na ang Roblox account ko.</span>
+                </label>
             </div>
         </section>
 
@@ -580,6 +599,38 @@
                 <span id="cta-summary" class="inline-flex items-center gap-1.5">50 Robux • ₱32.50</span>
             </button>
         </div>
+
+        <!-- Operating Hours & Contact Footer -->
+        <footer class="glass-card rounded-2xl p-4 sm:p-5 mt-2 animate-section delay-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center text-xs">
+                <!-- Brand & Copyright -->
+                <div class="space-y-1 text-center sm:text-left">
+                    <div class="font-extrabold text-sm text-navy-900">kazuma<span class="text-royal-600">.shop</span></div>
+                    <p class="text-[11px] font-medium text-slate-500">Trusted Robux Store PH • Fast & Safe Delivery</p>
+                </div>
+
+                <!-- Operating Hours -->
+                <div class="space-y-1 text-center">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Operating Hours</div>
+                    <div class="font-bold text-navy-900">Daily: 8:00 PM – 10:00 PM</div>
+                    <div class="text-[10px] font-medium text-emerald-600">Orders outside hours processed next day</div>
+                </div>
+
+                <!-- TikTok Contact -->
+                <div class="flex flex-col items-center sm:items-end gap-1.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Contact / Proofs</div>
+                    <a href="https://www.tiktok.com/@miyamura_izumi671" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span>@miyamura_izumi671</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70 text-center text-[10px] font-medium text-slate-500">
+                © 2026 kazuma.shop. Not affiliated with Roblox Corporation. Double-check your @username before submitting payment.
+            </div>
+        </footer>
     </main>
 
     <!-- PAYMENT & RECEIPT MODAL -->
@@ -689,15 +740,41 @@
 
     <!-- TRACK ORDER MODAL -->
     <div id="track-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-3.5 bg-gradient-to-r from-navy-900 to-royal-600 text-white flex items-center justify-between">
+        <div class="modal-panel bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[88vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-gradient-to-r from-navy-900 to-royal-600 text-white flex items-center justify-between shrink-0">
                 <h3 class="font-extrabold text-sm">Track Order</h3>
                 <button type="button" onclick="closeModal('track-modal')" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs font-bold">✕</button>
             </div>
-            <div class="p-5 space-y-3">
-                <input id="track-input" type="text" placeholder="Enter Order ID (e.g. KZ-2026-1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
-                <button type="button" onclick="lookupOrder()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Check Status</button>
-                <div id="track-result" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1"></div>
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <!-- Search by Order ID -->
+                <div class="flex gap-2">
+                    <input id="track-input" type="text" placeholder="Order ID (e.g. KZ-2026-1234)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
+                    <button type="button" onclick="lookupOrder()" class="px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition shrink-0">Search</button>
+                </div>
+
+                <!-- Single Order Search Result -->
+                <div id="track-result" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1.5"></div>
+
+                <!-- Logged-in Buyer's Order History -->
+                <div id="my-orders-section" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-navy-900">My Orders (<span id="my-orders-email"></span>)</h4>
+                        <button type="button" onclick="loadMyOrders()" class="text-[11px] font-bold text-royal-600 hover:underline">Refresh</button>
+                    </div>
+                    <div id="my-orders-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+                </div>
+
+                <!-- Status Legend -->
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Order Status Guide</div>
+                    <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">Pending</span>
+                        <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">In Process</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Complete</span>
+                        <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Cancel</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 leading-snug"><strong>Cancel:</strong> Kapag walang totoong payment na na-receive o ibang receipt ang na-send.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -725,9 +802,37 @@
                 <h3 class="font-extrabold text-sm">Member Login</h3>
                 <button type="button" onclick="closeModal('login-modal')" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs font-bold">✕</button>
             </div>
-            <div class="p-5 space-y-3">
-                <input id="login-email" type="email" placeholder="you@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
-                <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Sign In</button>
+            <div id="login-form-view" class="p-5 space-y-3">
+                <p class="text-xs text-slate-600 text-center leading-snug">
+                    Mag-sign in gamit ang iyong <strong>verified Google account</strong> para makita ang lahat ng orders mo.
+                </p>
+                <!-- Real Google Sign-In Button Container -->
+                <div id="google-signin-btn" class="flex justify-center min-h-[44px]"></div>
+                <p id="google-setup-note" class="hidden text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 text-center leading-snug">
+                    Paki-paste ang iyong <strong>GOOGLE_CLIENT_ID</strong> sa <code>index.html</code> para gumana ang Google popup.
+                </p>
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-2 text-[10px] font-bold text-slate-400 uppercase">or fallback</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+                <div class="space-y-1">
+                    <label for="login-email" class="block text-xs font-bold text-navy-900">Gmail Address</label>
+                    <input id="login-email" type="email" placeholder="yourname@gmail.com" onkeydown="if(event.key==='Enter') fakeLogin()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
+                    <p id="login-error" class="hidden text-[11px] font-bold text-rose-600"></p>
+                </div>
+                <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Continue with Gmail</button>
+            </div>
+                <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Sign In with Gmail</button>
+                <p class="text-[10px] text-slate-500 text-center">Tanging valid <strong>@gmail.com</strong> address lang ang tinatanggap.</p>
+            </div>
+            <div id="login-account-view" class="hidden p-5 space-y-3 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center">G</div>
+                <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-slate-500">Signed in as</div>
+                    <div id="logged-in-email-display" class="text-sm font-extrabold text-navy-900 break-all"></div>
+                </div>
+                <button type="button" onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition">Sign Out</button>
             </div>
         </div>
     </div>
@@ -797,7 +902,8 @@
     <script>
         // Config & State
         const RATE_PER_ROBUX = 0.65;
-        const GAS_CHAT_URL = ''; // Paste Google Apps Script Web App URL here later for Gemini AI
+        const GAS_CHAT_URL = 'https://script.google.com/macros/s/AKfycby5g78ZNiv-2__OI5uXwFttQOktcoD8MUryrxRz_zN3ujAF-fiCiiU5Dv9ZOW1WjrVVPg/exec';
+        const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
 
         const ROBUX_PACKAGES = [50, 80, 100, 150, 200, 300, 400, 500, 600, 800, 1000];
         const PAYMENT_NUMBERS = {
@@ -811,7 +917,8 @@
 
         let selectedAmount = 50;
         let selectedPayment = 'GCash';
-        let recentOrders = {};
+        let recentOrders = JSON.parse(localStorage.getItem('kazuma_orders') || '{}');
+        let currentUserEmail = localStorage.getItem('kazuma_user_email') || '';
         let currentReceiptText = '';
         let countdownInterval = null;
         let uploadedScreenshotFile = null;
@@ -822,6 +929,71 @@
 
         function formatPHP(val) {
             return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Username live preview + Real Roblox Avatar lookup
+        let avatarDebounce = null;
+        function handleUsernameInput() {
+            const val = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
+            const preview = document.getElementById('avatar-preview');
+            const img = document.getElementById('avatar-img');
+            const initial = document.getElementById('avatar-initial');
+            const displayName = document.getElementById('avatar-display-name');
+            const handle = document.getElementById('avatar-handle');
+            const status = document.getElementById('avatar-status');
+
+            clearTimeout(avatarDebounce);
+
+            if (val.length < 3) {
+                preview.classList.add('hidden');
+                preview.classList.remove('flex');
+                return;
+            }
+
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+            img.classList.add('hidden');
+            initial.classList.remove('hidden');
+            initial.textContent = val[0].toUpperCase();
+            displayName.textContent = val;
+            handle.textContent = '@' + val;
+            status.className = 'text-[10px] font-bold text-royal-600 flex items-center gap-1 mt-0.5';
+            status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-royal-500 animate-pulse"></span> Checking Roblox account...';
+
+            if (!GAS_CHAT_URL) {
+                status.className = 'text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5';
+                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready for Robux delivery';
+                return;
+            }
+
+            avatarDebounce = setTimeout(async () => {
+                try {
+                    const res = await fetch(GAS_CHAT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'roblox_avatar', username: val })
+                    });
+                    const data = await res.json();
+                    if (data.ok && data.avatarUrl) {
+                        img.src = data.avatarUrl;
+                        img.onload = () => {
+                            img.classList.remove('hidden');
+                            initial.classList.add('hidden');
+                        };
+                        displayName.textContent = data.displayName || val;
+                        handle.textContent = '@' + (data.username || val);
+                        status.className = 'text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5';
+                        status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Roblox Account ✓';
+                    } else {
+                        status.className = 'text-[10px] font-bold text-rose-600 flex items-center gap-1 mt-0.5';
+                        const errDetail = data.error ? `Error: ${data.error}` : (data.notFound ? 'Account not found — paki-check ang spelling' : 'Could not verify (try again)');
+                        status.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${errDetail}`;
+                    }
+                } catch (e) {
+                    status.className = 'text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5';
+                    status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready for Robux delivery';
+                }
+            }, 600);
         }
 
         function openToast(msg) {
@@ -916,171 +1088,121 @@
             }
         }
 
-        // Username live preview
-        function handleUsernameInput() {
-            const val = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
-            const preview = document.getElementById('avatar-preview');
-            if (val.length >= 2) {
-                preview.classList.remove('hidden');
-                preview.classList.add('flex');
-                document.getElementById('avatar-initial').textContent = val[0].toUpperCase();
-                document.getElementById('avatar-handle').textContent = '@' + val;
-            } else {
-                preview.classList.add('hidden');
-                preview.classList.remove('flex');
-            }
-        }
-
         // Modals
         function openModal(id) {
             document.getElementById(id).classList.add('open');
+            if (id === 'track-modal') {
+                loadMyOrders();
+            }
+            if (id === 'login-modal') {
+                updateLoginModalView();
+                initGoogleSignIn();
+            }
         }
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
+        function decodeJwtResponse(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+            return JSON.parse(jsonPayload);
         }
 
-        function openPaymentModal() {
-            const user = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
-            if (!user) {
-                openToast('Please enter your Roblox username first!');
-                document.getElementById('roblox-username').focus();
+        function handleGoogleCredential(response) {
+            try {
+                const payload = decodeJwtResponse(response.credential);
+                const email = String(payload.email || '').toLowerCase();
+                if (!email) return;
+                currentUserEmail = email;
+                localStorage.setItem('kazuma_user_email', email);
+                document.getElementById('nav-account-label').textContent = (payload.given_name || email.split('@')[0]);
+                closeModal('login-modal');
+                openToast(`Welcome, ${payload.given_name || email.split('@')[0]}! ✓`);
+            } catch (e) {
+                openToast('Google Sign-In failed. Try again.');
+            }
+        }
+
+        function initGoogleSignIn() {
+            const note = document.getElementById('google-setup-note');
+            const container = document.getElementById('google-signin-btn');
+            if (!container) return;
+
+            if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.includes('YOUR_GOOGLE_CLIENT_ID')) {
+                if (note) note.classList.remove('hidden');
                 return;
             }
-            const total = formatPHP(selectedAmount * RATE_PER_ROBUX);
-            document.getElementById('modal-username').textContent = '@' + user;
-            document.getElementById('modal-robux').textContent = `${selectedAmount.toLocaleString()} Robux`;
-            document.getElementById('modal-total').textContent = total;
-            document.getElementById('qr-method-label').textContent = selectedPayment;
-            document.getElementById('payment-qr-img').src = PAYMENT_QR[selectedPayment];
+            if (note) note.classList.add('hidden');
 
-            document.getElementById('payment-step-form').classList.remove('hidden');
-            document.getElementById('payment-step-receipt').classList.add('hidden');
-            document.getElementById('payment-step-receipt').classList.remove('receipt-animate');
-            document.getElementById('pay-modal-title').textContent = 'Complete Payment';
-            document.getElementById('pay-modal-subtitle').innerHTML = 'Expires in <span id="countdown-timer">10:00</span>';
-
-            startCountdown(600);
-            openModal('payment-modal');
-        }
-
-        function closePaymentModal() {
-            closeModal('payment-modal');
-            clearInterval(countdownInterval);
-            removeScreenshot();
-        }
-
-        function startCountdown(seconds) {
-            clearInterval(countdownInterval);
-            let rem = seconds;
-            const tick = () => {
-                const el = document.getElementById('countdown-timer');
-                if (!el) return;
-                const m = String(Math.floor(rem / 60)).padStart(2, '0');
-                const s = String(rem % 60).padStart(2, '0');
-                el.textContent = `${m}:${s}`;
-                if (rem <= 0) clearInterval(countdownInterval);
-                rem--;
-            };
-            tick();
-            countdownInterval = setInterval(tick, 1000);
-        }
-
-        function copyPaymentNumber() {
-            navigator.clipboard.writeText(PAYMENT_NUMBERS[selectedPayment]);
-            const btn = document.getElementById('copy-num-btn');
-            btn.textContent = 'Copied!';
-            setTimeout(() => btn.textContent = 'Copy Number', 1800);
-        }
-
-        function saveQrCode() {
-            const img = document.getElementById('payment-qr-img');
-            const a = document.createElement('a');
-            a.href = img.src;
-            a.download = `kazuma-shop-${selectedPayment.toLowerCase()}-qr.png`;
-            a.target = '_blank';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            openToast(`Downloading ${selectedPayment} QR code...`);
-        }
-
-        // Screenshot Upload + OCR
-        async function handleScreenshotUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            uploadedScreenshotFile = file;
-            detectedRefNumber = '';
-            isScanningOCR = true;
-
-            const reader = new FileReader();
-            reader.onload = e => {
-                document.getElementById('ss-preview-img').src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-
-            document.getElementById('ss-dropzone').classList.add('hidden');
-            document.getElementById('ss-preview-box').classList.remove('hidden');
-            document.getElementById('ss-file-name').textContent = file.name;
-            document.getElementById('ocr-status-text').textContent = 'Scanning receipt for Reference No...';
-            document.getElementById('ocr-progress-wrap').classList.remove('hidden');
-            document.getElementById('ocr-progress-bar').style.width = '10%';
-            document.getElementById('ocr-detected-badge').classList.add('hidden');
-
-            const submitBtn = document.getElementById('submit-order-btn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Scanning Screenshot...';
-            submitBtn.className = 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-sm transition cursor-not-allowed';
-
-            try {
-                const result = await Tesseract.recognize(file, 'eng', {
-                    logger: m => {
-                        if (m.status === 'recognizing text') {
-                            const pct = Math.max(10, Math.round(m.progress * 100));
-                            document.getElementById('ocr-progress-bar').style.width = pct + '%';
-                            document.getElementById('ocr-status-text').textContent = `Scanning receipt for Reference No... ${pct}%`;
-                        }
-                    }
+            if (window.google && window.google.accounts && window.google.accounts.id) {
+                window.google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: handleGoogleCredential
                 });
-                const text = (result.data.text || '').replace(/\s+/g, ' ');
-                const refMatch =
-                    text.match(/Ref(?:erence)?\s*(?:No\.?|ID|#)?\s*[:\-]?\s*([0-9]{4}\s?[0-9]{3}\s?[0-9]{6}|[A-Z0-9]{8,20})/i) ||
-                    text.match(/\b(\d{4}\s?\d{3}\s?\d{6})\b/);
-
-                const badge = document.getElementById('ocr-detected-badge');
-                badge.classList.remove('hidden');
-                if (refMatch) {
-                    detectedRefNumber = refMatch[1].replace(/\s+/g, '').trim();
-                    badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700';
-                    badge.textContent = `✓ Detected Ref No: ${detectedRefNumber}`;
-                } else {
-                    badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-amber-50 border border-amber-200 text-amber-800';
-                    badge.textContent = '⚠️ Ref No. not clearly read — admin will check your attached screenshot.';
-                }
-            } catch (err) {
-                const badge = document.getElementById('ocr-detected-badge');
-                badge.classList.remove('hidden');
-                badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-amber-50 border border-amber-200 text-amber-800';
-                badge.textContent = '⚠️ Could not auto-read screenshot — you can still submit with SS attached.';
-            } finally {
-                isScanningOCR = false;
-                document.getElementById('ocr-progress-wrap').classList.add('hidden');
-                document.getElementById('ocr-status-text').textContent = 'Screenshot ready ✓';
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'I Have Paid — Submit Payment';
-                submitBtn.className = 'w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition shadow-lg cursor-pointer';
+                container.innerHTML = '';
+                window.google.accounts.id.renderButton(container, {
+                    theme: 'outline',
+                    size: 'large',
+                    width: 280,
+                    text: 'continue_with',
+                    shape: 'pill'
+                });
             }
         }
 
-        function removeScreenshot() {
-            uploadedScreenshotFile = null;
-            detectedRefNumber = '';
-            document.getElementById('ss-file-input').value = '';
-            document.getElementById('ss-dropzone').classList.remove('hidden');
-            document.getElementById('ss-preview-box').classList.add('hidden');
-            const submitBtn = document.getElementById('submit-order-btn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Upload Screenshot to Continue';
-            submitBtn.className = 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-sm transition cursor-not-allowed';
+        function updateLoginModalView() {
+            const formView = document.getElementById('login-form-view');
+            const accountView = document.getElementById('login-account-view');
+            const emailDisplay = document.getElementById('logged-in-email-display');
+            const errEl = document.getElementById('login-error');
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.textContent = '';
+            }
+            if (currentUserEmail) {
+                formView.classList.add('hidden');
+                accountView.classList.remove('hidden');
+                emailDisplay.textContent = currentUserEmail;
+            } else {
+                formView.classList.remove('hidden');
+                accountView.classList.add('hidden');
+            }
+        }
+
+        function fakeLogin() {
+            const input = document.getElementById('login-email');
+            const errEl = document.getElementById('login-error');
+            const email = input.value.trim().toLowerCase();
+            // Strict Gmail validation: at least 6 chars before @gmail.com, valid Gmail characters only
+            const gmailRegex = /^[a-z0-9](?:[a-z0-9.]{4,28}[a-z0-9])?@gmail\.com$/;
+
+            if (!email) {
+                errEl.textContent = 'Paki-enter ang Gmail address mo.';
+                errEl.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+            if (!gmailRegex.test(email) || email.includes('..')) {
+                errEl.textContent = 'Valid @gmail.com address lang ang pwede (hal. juan.delacruz@gmail.com).';
+                errEl.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            currentUserEmail = email;
+            localStorage.setItem('kazuma_user_email', email);
+            document.getElementById('nav-account-label').textContent = email.split('@')[0];
+            closeModal('login-modal');
+            openToast(`Welcome back, ${email.split('@')[0]}!`);
+        }
+
+        function logoutUser() {
+            currentUserEmail = '';
+            localStorage.removeItem('kazuma_user_email');
+            document.getElementById('nav-account-label').textContent = 'Login';
+            document.getElementById('login-email').value = '';
+            updateLoginModalView();
+            closeModal('login-modal');
+            openToast('Signed out na.');
         }
 
         function submitOrder() {
@@ -1091,7 +1213,31 @@
             const totalStr = formatPHP(selectedAmount * RATE_PER_ROBUX);
             const refStr = detectedRefNumber || 'Pending manual check (SS attached)';
 
-            recentOrders[orderId] = { orderId, date: dateStr, username: '@' + user, robux: `${selectedAmount.toLocaleString()} Robux`, method: selectedPayment, ref: refStr, total: totalStr, status: 'Pending Verification' };
+            const orderPayload = {
+                action: 'order',
+                orderId,
+                date: dateStr,
+                username: '@' + user,
+                robux: `${selectedAmount.toLocaleString()} Robux`,
+                method: selectedPayment,
+                ref: refStr,
+                total: totalStr,
+                status: 'Pending',
+                email: currentUserEmail || ''
+            };
+
+            recentOrders[orderId] = orderPayload;
+            localStorage.setItem('kazuma_orders', JSON.stringify(recentOrders));
+
+            // Save to Google Sheet (no-cors ensures it works from local HTML files too)
+            if (GAS_CHAT_URL) {
+                fetch(GAS_CHAT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(orderPayload)
+                }).catch(() => {});
+            }
 
             document.getElementById('rec-order-id').textContent = orderId;
             document.getElementById('rec-date').textContent = dateStr;
@@ -1101,7 +1247,7 @@
             document.getElementById('rec-ref').textContent = refStr;
             document.getElementById('rec-total').textContent = totalStr;
 
-            currentReceiptText = `kazuma.shop Receipt\nOrder ID: ${orderId}\nDate: ${dateStr}\nRoblox User: @${user}\nPackage: ${selectedAmount.toLocaleString()} Robux\nPayment: ${selectedPayment}\nRef No: ${refStr}\nTotal Paid: ${totalStr}\nStatus: Pending Verification`;
+            currentReceiptText = `kazuma.shop Receipt\nOrder ID: ${orderId}\nDate: ${dateStr}\nRoblox User: @${user}\nPackage: ${selectedAmount.toLocaleString()} Robux\nPayment: ${selectedPayment}\nRef No: ${refStr}\nTotal Paid: ${totalStr}\nStatus: Pending`;
 
             document.getElementById('payment-step-form').classList.add('hidden');
             const rec = document.getElementById('payment-step-receipt');
@@ -1113,27 +1259,135 @@
         }
 
         function copyOrderDetails() {
-            navigator.clipboard.writeText(currentReceiptText);
+            const temp = document.createElement('textarea');
+            temp.value = currentReceiptText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
             const btn = document.getElementById('copy-receipt-btn');
             btn.textContent = 'Copied! ✓';
             setTimeout(() => btn.textContent = 'Copy Order Details', 1800);
         }
 
-        function lookupOrder() {
+        function getStatusBadge(status) {
+            const s = String(status || 'Pending').toLowerCase();
+            if (s.includes('complete') || s.includes('done') || s.includes('success')) {
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Complete</span>`;
+            }
+            if (s.includes('process')) {
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800 border border-blue-200">In Process</span>`;
+            }
+            if (s.includes('cancel') || s.includes('reject') || s.includes('invalid')) {
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">Cancel</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">Pending</span>`;
+        }
+
+        function renderOrderCard(o) {
+            const isCancel = String(o.status || '').toLowerCase().includes('cancel');
+            const cancelNote = isCancel
+                ? `<div class="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-2 py-1 mt-1">Walang totoong payment na na-receive o ibang receipt ang na-send.</div>`
+                : '';
+            return `
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-navy-900">${o.orderId}</span>
+                        ${getStatusBadge(o.status)}
+                    </div>
+                    <div class="text-slate-600 font-medium"><strong>${o.username}</strong> • ${o.robux}</div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500">
+                        <span>${o.method} • <strong class="text-royal-600">${o.total}</strong></span>
+                        <span>${o.date || ''}</span>
+                    </div>
+                    ${cancelNote}
+                </div>
+            `;
+        }
+
+        async function loadMyOrders() {
+            const sec = document.getElementById('my-orders-section');
+            const list = document.getElementById('my-orders-list');
+            const emailLabel = document.getElementById('my-orders-email');
+            if (!sec || !list) return;
+
+            if (!currentUserEmail) {
+                sec.classList.add('hidden');
+                return;
+            }
+
+            sec.classList.remove('hidden');
+            emailLabel.textContent = currentUserEmail.split('@')[0];
+            list.innerHTML = `<div class="text-[11px] font-semibold text-slate-500 py-2">Loading your orders...</div>`;
+
+            let orders = Object.values(recentOrders)
+                .filter(o => (o.email || '').toLowerCase() === currentUserEmail.toLowerCase())
+                .reverse();
+
+            if (GAS_CHAT_URL) {
+                try {
+                    const response = await fetch(GAS_CHAT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: 'my_orders', email: currentUserEmail })
+                    });
+                    const data = await response.json();
+                    if (data.ok && Array.isArray(data.orders) && data.orders.length > 0) {
+                        orders = data.orders;
+                    }
+                } catch (err) {
+                    // Use localStorage fallback
+                }
+            }
+
+            if (orders.length === 0) {
+                list.innerHTML = `<div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">Wala ka pang orders sa account na ito.</div>`;
+                return;
+            }
+
+            list.innerHTML = orders.map(renderOrderCard).join('');
+        }
+
+        async function lookupOrder() {
             const id = document.getElementById('track-input').value.trim().toUpperCase();
             const res = document.getElementById('track-result');
             res.classList.remove('hidden');
+
+            if (!id) {
+                res.innerHTML = `<div class="font-bold text-rose-600">Please enter an Order ID.</div>`;
+                return;
+            }
+
+            res.innerHTML = `<div class="font-semibold text-slate-500">Checking order status...</div>`;
+
+            // Try Google Sheet first
+            if (GAS_CHAT_URL) {
+                try {
+                    const response = await fetch(GAS_CHAT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: 'track', orderId: id })
+                    });
+                    const data = await response.json();
+                    if (data.ok && data.order) {
+                        res.innerHTML = renderOrderCard(data.order);
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback to local cache below
+                }
+            }
+
             if (recentOrders[id]) {
-                const o = recentOrders[id];
-                res.innerHTML = `<div class="font-extrabold text-navy-900">${o.orderId}</div><div>Status: <span class="font-bold text-amber-700">${o.status}</span></div><div>User: <strong>${o.username}</strong> • ${o.robux}</div><div>Total: <strong>${o.total}</strong> (${o.method})</div>`;
+                res.innerHTML = renderOrderCard(recentOrders[id]);
             } else {
                 res.innerHTML = `<div class="font-bold text-rose-600">Order ID not found.</div><div class="text-slate-500">I-check ang format (e.g. KZ-2026-1234).</div>`;
             }
         }
 
         function fakeLogin() {
-            const email = document.getElementById('login-email').value.trim();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
             if (!email) return openToast('Please enter your email!');
+            currentUserEmail = email;
+            localStorage.setItem('kazuma_user_email', email);
             document.getElementById('nav-account-label').textContent = email.split('@')[0];
             closeModal('login-modal');
             openToast(`Welcome back, ${email.split('@')[0]}!`);
@@ -1246,18 +1500,18 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = e => {
-                appendChatBubble(`<img src="${e.target.result}" alt="Sent photo" class="rounded-xl max-w-[180px] border border-white/20" />`, true);
+                appendChatBubble(`<img src="${e.target.result}" alt="Uploaded photo" class="rounded-lg max-w-[180px] max-h-[180px] object-cover border border-white/20" />`, true);
                 showTypingIndicator();
                 setTimeout(() => {
                     removeTypingIndicator();
-                    appendChatBubble('Natanggap na namin ang photo mo! Paki-type din ang <strong>Order ID (KZ-2026-XXXX)</strong> mo para mas mabilis ma-check ng admin.', false);
+                    appendChatBubble(`Na-receive namin ang photo mo! Kung payment screenshot o issue ito, paki-send na rin ang <strong>Order ID (KZ-2026-XXXX)</strong> para ma-check agad ng admin.`, false);
                 }, 700);
             };
             reader.readAsDataURL(file);
             event.target.value = '';
         }
 
-        // Admin Online / Offline Status Toggle
+        // Admin Online / Offline Status (Read-only, synced from Google Sheet)
         function applyAdminStatus() {
             const btn = document.getElementById('admin-status-btn');
             const dot = document.getElementById('admin-status-dot');
@@ -1267,14 +1521,14 @@
             const chatText = document.getElementById('chat-status-text');
 
             if (isAdminOnline) {
-                btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 hover:bg-emerald-500/30 font-bold text-[11px] transition flex items-center gap-1.5 shrink-0';
+                btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 font-bold text-[11px] flex items-center gap-1.5 shrink-0 select-none';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
                 text.textContent = 'Online';
                 if (chatStatus) chatStatus.className = 'text-[11px] font-semibold text-emerald-300 flex items-center gap-1';
                 if (chatDot) chatDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
                 if (chatText) chatText.textContent = 'Online • Instant Reply';
             } else {
-                btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-100 hover:bg-rose-500/30 font-bold text-[11px] transition flex items-center gap-1.5 shrink-0';
+                btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-100 font-bold text-[11px] flex items-center gap-1.5 shrink-0 select-none';
                 dot.className = 'w-2 h-2 rounded-full bg-rose-400';
                 text.textContent = 'Offline';
                 if (chatStatus) chatStatus.className = 'text-[11px] font-semibold text-rose-300 flex items-center gap-1';
@@ -1283,11 +1537,22 @@
             }
         }
 
-        function toggleAdminStatus() {
-            isAdminOnline = !isAdminOnline;
-            localStorage.setItem('kazuma_admin_online', isAdminOnline ? '1' : '0');
-            applyAdminStatus();
-            openToast(isAdminOnline ? 'Admin status set to Online.' : 'Admin status set to Offline / Rest.');
+        async function fetchStoreStatus() {
+            if (!GAS_CHAT_URL) return;
+            try {
+                const res = await fetch(GAS_CHAT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'get_status' })
+                });
+                const data = await res.json();
+                if (data.ok && typeof data.status === 'string') {
+                    isAdminOnline = data.status.toLowerCase() === 'online';
+                    applyAdminStatus();
+                }
+            } catch (e) {
+                // Keep default status if offline/unreachable
+            }
         }
 
         // Dark Mode Toggle
@@ -1308,15 +1573,17 @@
         }
 
         // Initialize app
+        if (currentUserEmail) {
+            document.getElementById('nav-account-label').textContent = currentUserEmail.split('@')[0];
+        }
         const savedTheme = localStorage.getItem('kazuma_dark_mode');
         if (savedTheme === '1') applyDarkMode(true);
-        const savedAdmin = localStorage.getItem('kazuma_admin_online');
-        if (savedAdmin === '0') isAdminOnline = false;
         applyAdminStatus();
+        fetchStoreStatus();
+        setInterval(fetchStoreStatus, 30000);
         buildSnow();
         renderPackages();
         updateSummary();
     </script>
 </body>
 </html>
- 
