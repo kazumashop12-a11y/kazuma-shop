@@ -317,6 +317,26 @@
             background: linear-gradient(145deg, #152d5a 0%, #1c3c78 100%) !important;
             border-color: #60a5fa !important;
         }
+        /* Dark Mode fix for Login Button & Login Modal */
+        body.dark-mode header button.bg-white {
+            background-color: #ffffff !important;
+            color: #0e224d !important;
+        }
+        body.dark-mode #login-modal .modal-panel {
+            background-color: #0f1e3a !important;
+            border-color: rgba(148, 163, 184, 0.25) !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode #login-modal label,
+        body.dark-mode #logged-in-email-display {
+            color: #f8fafc !important;
+        }
+        body.dark-mode #login-modal p {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode #login-modal .border-t {
+            border-color: rgba(148, 163, 184, 0.25) !important;
+        }
         body.dark-mode ::-webkit-scrollbar-track { background: #0a162e; }
         body.dark-mode ::-webkit-scrollbar-thumb { background: #1e3a6e; }
     </style>
@@ -509,7 +529,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" id="pay-gcash" onclick="selectPayment('GCash')" class="pay-option selected rounded-xl border-2 border-slate-200 bg-white p-3.5 flex items-center justify-between gap-3 text-left">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-black text-lg flex items-center justify-center shadow-sm shrink-0">G</div>
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center shadow-md shrink-0 overflow-hidden" style="background: #007DFE;">
+                            <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                                <!-- Bold Rounded GCash "G" -->
+                                <path d="M18.5 11.2C13.64 11.2 9.7 15.14 9.7 20C9.7 24.86 13.64 28.8 18.5 28.8C22.45 28.8 25.8 26.2 26.9 22.6H19.2C18.37 22.6 17.7 21.93 17.7 21.1V18.9C17.7 18.07 18.37 17.4 19.2 17.4H29.4C30.23 17.4 30.9 18.07 30.9 18.9V20C30.9 26.85 25.35 32.4 18.5 32.4C11.65 32.4 6.1 26.85 6.1 20C6.1 13.15 11.65 7.6 18.5 7.6C21.55 7.6 24.35 8.7 26.5 10.52C27.14 11.06 27.2 12.02 26.64 12.64L25.05 14.42C24.51 15.02 23.59 15.06 22.98 14.52C21.78 13.45 20.22 11.2 18.5 11.2Z" fill="white"/>
+                                <!-- Signature Double Signal Waves -->
+                                <path d="M27.3 13.1C28.7 14.3 29.7 15.95 30.15 17.8" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+                                <path d="M29.7 10.3C31.75 12.1 33.2 14.6 33.8 17.4" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                            </svg>
+                        </div>
                         <div class="leading-tight">
                             <div class="text-sm font-extrabold text-navy-900">GCash</div>
                             <div class="text-[11px] font-semibold text-slate-500">Instant QR / Send Money</div>
@@ -520,7 +548,9 @@
 
                 <button type="button" id="pay-maya" onclick="selectPayment('Maya')" class="pay-option rounded-xl border-2 border-slate-200 bg-white p-3.5 flex items-center justify-between gap-3 text-left">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center shadow-sm shrink-0">M</div>
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center shadow-md shrink-0 overflow-hidden" style="background: #0b0d0e;">
+                            <span class="font-black text-[13px] tracking-tight lowercase" style="color: #00d68f; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">maya</span>
+                        </div>
                         <div class="leading-tight">
                             <div class="text-sm font-extrabold text-navy-900">Maya</div>
                             <div class="text-[11px] font-semibold text-slate-500">Instant QR / Wallet</div>
@@ -576,7 +606,7 @@
             <div class="px-5 py-4 bg-gradient-to-r from-navy-900 to-royal-600 text-white flex items-center justify-between rounded-t-2xl">
                 <div>
                     <h3 id="pay-modal-title" class="font-extrabold text-base">Complete Payment</h3>
-                    <p id="pay-modal-subtitle" class="text-[11px] text-sky-200 font-semibold">Expires in <span id="countdown-timer">10:00</span></p>
+                    <p id="pay-modal-subtitle" class="text-[11px] text-sky-200 font-semibold">Scan QR and upload your payment screenshot</p>
                 </div>
                 <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition">✕</button>
             </div>
@@ -857,10 +887,10 @@
         let recentOrders = JSON.parse(localStorage.getItem('kazuma_orders') || '{}');
         let currentUserEmail = localStorage.getItem('kazuma_user_email') || '';
         let currentReceiptText = '';
-        let countdownInterval = null;
         let uploadedScreenshotFile = null;
         let detectedRefNumber = '';
         let isScanningOCR = false;
+        let isDuplicateRef = false;
         let hasRenderedPackages = false;
         let isAdminOnline = true;
         let packageStock = {}; // true = in stock, false = sold out
@@ -1062,28 +1092,6 @@
 
         function closePaymentModal() {
             closeModal('payment-modal');
-            if (typeof countdownInterval !== 'undefined' && countdownInterval) {
-                clearInterval(countdownInterval);
-            }
-        }
-
-        function startCountdown() {
-            if (countdownInterval) clearInterval(countdownInterval);
-            let timeLeft = 600;
-            const timerEl = document.getElementById('countdown-timer');
-            const updateTimer = () => {
-                const mins = Math.floor(timeLeft / 60);
-                const secs = timeLeft % 60;
-                if (timerEl) timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
-                if (timeLeft <= 0) {
-                    clearInterval(countdownInterval);
-                    closePaymentModal();
-                    openToast('Payment session expired. Please try again.');
-                }
-                timeLeft--;
-            };
-            updateTimer();
-            countdownInterval = setInterval(updateTimer, 1000);
         }
 
         function openPaymentModal() {
@@ -1126,7 +1134,7 @@
             rec.classList.remove('receipt-animate');
 
             document.getElementById('pay-modal-title').textContent = 'Complete Payment';
-            document.getElementById('pay-modal-subtitle').innerHTML = 'Expires in <span id="countdown-timer">10:00</span>';
+            document.getElementById('pay-modal-subtitle').textContent = 'Scan QR and upload your payment screenshot';
 
             document.getElementById('modal-username').textContent = '@' + user;
             document.getElementById('modal-robux').textContent = `${selectedAmount.toLocaleString()} Robux`;
@@ -1136,7 +1144,6 @@
 
             removeScreenshot();
             openModal('payment-modal');
-            startCountdown();
         }
 
         function saveQrCode() {
@@ -1154,6 +1161,7 @@
             uploadedScreenshotFile = null;
             detectedRefNumber = '';
             isScanningOCR = false;
+            isDuplicateRef = false;
             const input = document.getElementById('ss-file-input');
             if (input) input.value = '';
 
@@ -1174,6 +1182,7 @@
             uploadedScreenshotFile = file;
             detectedRefNumber = '';
             isScanningOCR = true;
+            isDuplicateRef = false;
 
             const previewBox = document.getElementById('ss-preview-box');
             const dropzone = document.getElementById('ss-dropzone');
@@ -1213,58 +1222,70 @@
                     const upperText = rawText.toUpperCase();
                     let foundRef = '';
 
-                    // 1. Check for labeled Reference ID / Ref No. (best for Maya & GCash)
-                    const labelMatch = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{7,22})/i);
-                    if (labelMatch && labelMatch[1]) {
-                        const candidate = labelMatch[1].split('\n')[0].replace(/[\s\-]/g, '');
-                        if (candidate.length >= 8 && candidate.length <= 20 && /\d/.test(candidate)) {
-                            foundRef = candidate;
+                    if (selectedPayment === 'GCash') {
+                        // GCash Reference No. is strictly numeric (13 digits, e.g. 0045 469 283232)
+                        const gcashLabel = upperText.match(/(?:REF\.?\s*NO\.?|REFERENCE\s*NO\.?)\s*[:#\-]?\s*(\d[\d\s]{8,18})/);
+                        if (gcashLabel && gcashLabel[1]) {
+                            const digits = gcashLabel[1].replace(/\D/g, '');
+                            if (digits.length >= 10 && digits.length <= 15) {
+                                foundRef = digits;
+                            }
                         }
-                    }
-
-                    // 2. Fallback: GCash 13-digit numeric (e.g. 1234 567 890123) or Maya hyphenated/alphanumeric ID
-                    if (!foundRef) {
-                        const gcashMatch = upperText.match(/\b(\d{4}\s?\d{3}\s?\d{6}|\d{10,15})\b/);
-                        const mayaMatch = upperText.match(/\b([A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3})\b/);
-                        const genericAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,18}\b/);
-                        if (gcashMatch) {
-                            foundRef = gcashMatch[1].replace(/\s+/g, '');
-                        } else if (mayaMatch) {
-                            foundRef = mayaMatch[1].replace(/[\s\-]/g, '');
-                        } else if (genericAlphaNum) {
-                            foundRef = genericAlphaNum[0];
+                        if (!foundRef) {
+                            const gcashStrict = upperText.match(/\b(\d{4}\s?\d{3}\s?\d{6}|\d{13})\b/);
+                            const gcashFallback = upperText.match(/\b(\d{10,15})\b/);
+                            if (gcashStrict) {
+                                foundRef = gcashStrict[1].replace(/\s+/g, '');
+                            } else if (gcashFallback) {
+                                foundRef = gcashFallback[1];
+                            }
+                        }
+                    } else {
+                        // Maya Reference ID is alphanumeric (e.g. 689C04F47CF9 or XXXX-XXXX-XXXX)
+                        const mayaLabel = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{7,22})/i);
+                        if (mayaLabel && mayaLabel[1]) {
+                            const candidate = mayaLabel[1].split('\n')[0].replace(/[\s\-]/g, '');
+                            if (candidate.length >= 8 && candidate.length <= 20 && /\d/.test(candidate)) {
+                                foundRef = candidate;
+                            }
+                        }
+                        if (!foundRef) {
+                            const mayaHyphen = upperText.match(/\b([A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3})\b/);
+                            const mayaAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,18}\b/);
+                            if (mayaHyphen) {
+                                foundRef = mayaHyphen[1].replace(/[\s\-]/g, '');
+                            } else if (mayaAlphaNum) {
+                                foundRef = mayaAlphaNum[0];
+                            }
                         }
                     }
 
                     if (foundRef) {
                         detectedRefNumber = foundRef;
-                        statusText.textContent = 'Checking if Reference No. is already used...';
+                        statusText.textContent = 'Checking if Reference No. was already used...';
+                        statusText.className = 'text-[11px] font-semibold text-royal-600 mt-0.5';
 
                         if (GAS_CHAT_URL) {
                             try {
-                                const checkRes = await fetch(GAS_CHAT_URL, {
+                                const chkRes = await fetch(GAS_CHAT_URL, {
                                     method: 'POST',
                                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                    body: JSON.stringify({ action: 'check_ref', ref: foundRef })
+                                    body: JSON.stringify({ action: 'check_ref', ref: detectedRefNumber })
                                 });
-                                const checkData = await checkRes.json();
-                                if (checkData.ok && checkData.duplicate) {
-                                    statusText.textContent = 'Duplicate Reference No.!';
-                                    statusText.className = 'text-[11px] font-bold text-rose-600 mt-0.5';
-                                    badge.textContent = `✕ Already used in Order ${checkData.orderId || ''}`;
+                                const chkData = await chkRes.json();
+                                if (chkData.ok && chkData.duplicate) {
+                                    isDuplicateRef = true;
+                                    statusText.textContent = 'Duplicate receipt detected!';
+                                    statusText.className = 'text-[11px] font-semibold text-rose-600 mt-0.5';
+                                    badge.textContent = `✕ Ref No. ${detectedRefNumber} was already used (Order ${chkData.orderId || ''})`;
                                     badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
                                     badge.classList.remove('hidden');
-                                    progressBar.style.width = '100%';
-                                    isScanningOCR = false;
-                                    btn.disabled = true;
-                                    btn.textContent = 'Duplicate Receipt Detected';
-                                    btn.className = 'w-full py-3.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm cursor-not-allowed';
                                     return;
                                 }
-                            } catch (e) {}
+                            } catch (chkErr) {}
                         }
 
-                        statusText.textContent = 'Reference No. detected!';
+                        statusText.textContent = 'Reference No. verified!';
                         statusText.className = 'text-[11px] font-semibold text-emerald-600 mt-0.5';
                         badge.textContent = `✓ Ref No: ${detectedRefNumber}`;
                         badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
@@ -1280,7 +1301,11 @@
             } finally {
                 progressBar.style.width = '100%';
                 isScanningOCR = false;
-                if (btn.textContent !== 'Duplicate Receipt Detected') {
+                if (isDuplicateRef) {
+                    btn.disabled = true;
+                    btn.textContent = 'Duplicate Receipt Blocked';
+                    btn.className = 'w-full py-3.5 rounded-xl bg-rose-200 text-rose-700 font-extrabold text-sm transition cursor-not-allowed';
+                } else {
                     btn.disabled = false;
                     btn.textContent = 'Submit Order';
                     btn.className = 'w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition shadow-lg cursor-pointer';
@@ -1405,7 +1430,7 @@
         }
 
         function submitOrder() {
-            if (!uploadedScreenshotFile || isScanningOCR) return;
+            if (!uploadedScreenshotFile || isScanningOCR || isDuplicateRef) return;
             const user = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
             const orderId = 'KZ-2026-' + Math.floor(1000 + Math.random() * 9000);
             const dateStr = new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
@@ -1453,7 +1478,6 @@
             rec.classList.add('receipt-animate');
             document.getElementById('pay-modal-title').textContent = 'Official Receipt';
             document.getElementById('pay-modal-subtitle').textContent = 'Save or screenshot for your copy';
-            clearInterval(countdownInterval);
         }
 
         function copyOrderDetails() {
