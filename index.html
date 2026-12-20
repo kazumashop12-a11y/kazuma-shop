@@ -1238,6 +1238,32 @@
 
                     if (foundRef) {
                         detectedRefNumber = foundRef;
+                        statusText.textContent = 'Checking if Reference No. is already used...';
+
+                        if (GAS_CHAT_URL) {
+                            try {
+                                const checkRes = await fetch(GAS_CHAT_URL, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                    body: JSON.stringify({ action: 'check_ref', ref: foundRef })
+                                });
+                                const checkData = await checkRes.json();
+                                if (checkData.ok && checkData.duplicate) {
+                                    statusText.textContent = 'Duplicate Reference No.!';
+                                    statusText.className = 'text-[11px] font-bold text-rose-600 mt-0.5';
+                                    badge.textContent = `✕ Already used in Order ${checkData.orderId || ''}`;
+                                    badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
+                                    badge.classList.remove('hidden');
+                                    progressBar.style.width = '100%';
+                                    isScanningOCR = false;
+                                    btn.disabled = true;
+                                    btn.textContent = 'Duplicate Receipt Detected';
+                                    btn.className = 'w-full py-3.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm cursor-not-allowed';
+                                    return;
+                                }
+                            } catch (e) {}
+                        }
+
                         statusText.textContent = 'Reference No. detected!';
                         statusText.className = 'text-[11px] font-semibold text-emerald-600 mt-0.5';
                         badge.textContent = `✓ Ref No: ${detectedRefNumber}`;
@@ -1254,9 +1280,11 @@
             } finally {
                 progressBar.style.width = '100%';
                 isScanningOCR = false;
-                btn.disabled = false;
-                btn.textContent = 'Submit Order';
-                btn.className = 'w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition shadow-lg cursor-pointer';
+                if (btn.textContent !== 'Duplicate Receipt Detected') {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit Order';
+                    btn.className = 'w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition shadow-lg cursor-pointer';
+                }
             }
         }
 
