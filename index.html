@@ -1241,21 +1241,24 @@
                             }
                         }
                     } else {
-                        // Maya Reference ID is alphanumeric (e.g. 689C04F47CF9 or XXXX-XXXX-XXXX)
-                        const mayaLabel = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{7,22})/i);
+                        // Maya Reference ID can be alphanumeric (e.g. 689C04F47CF9, XXXX-XXXX-XXXX) OR numeric (12-16 digits)
+                        const mayaLabel = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?|TRANSACTION\s*(?:ID|NO\.?))\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{6,24})/i);
                         if (mayaLabel && mayaLabel[1]) {
-                            const candidate = mayaLabel[1].split('\n')[0].replace(/[\s\-]/g, '');
-                            if (candidate.length >= 8 && candidate.length <= 20 && /\d/.test(candidate)) {
-                                foundRef = candidate;
+                            const linePart = mayaLabel[1].split('\n')[0].replace(/[\s\-]/g, '');
+                            if (linePart.length >= 8 && linePart.length <= 22 && /\d/.test(linePart)) {
+                                foundRef = linePart;
                             }
                         }
                         if (!foundRef) {
                             const mayaHyphen = upperText.match(/\b([A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3})\b/);
-                            const mayaAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,18}\b/);
+                            const mayaAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,20}\b/);
+                            const mayaNumeric = upperText.match(/\b(\d{10,16})\b/);
                             if (mayaHyphen) {
                                 foundRef = mayaHyphen[1].replace(/[\s\-]/g, '');
                             } else if (mayaAlphaNum) {
                                 foundRef = mayaAlphaNum[0];
+                            } else if (mayaNumeric) {
+                                foundRef = mayaNumeric[1];
                             }
                         }
                     }
@@ -1291,19 +1294,29 @@
                         badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
                         badge.classList.remove('hidden');
                     } else {
-                        statusText.textContent = 'Screenshot ready (manual verification).';
-                        statusText.className = 'text-[11px] font-semibold text-amber-600 mt-0.5';
+                        statusText.textContent = 'Reference No. not found! Mag-upload ng mas malinaw na receipt.';
+                        statusText.className = 'text-[11px] font-semibold text-rose-600 mt-0.5';
+                        badge.textContent = '✕ No Reference No. detected. Bawal mag-submit.';
+                        badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
+                        badge.classList.remove('hidden');
                     }
                 }
             } catch (e) {
-                statusText.textContent = 'Screenshot ready (manual verification).';
-                statusText.className = 'text-[11px] font-semibold text-amber-600 mt-0.5';
+                statusText.textContent = 'Could not read receipt. Mag-upload ng mas malinaw na screenshot.';
+                statusText.className = 'text-[11px] font-semibold text-rose-600 mt-0.5';
+                badge.textContent = '✕ No Reference No. detected. Bawal mag-submit.';
+                badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
+                badge.classList.remove('hidden');
             } finally {
                 progressBar.style.width = '100%';
                 isScanningOCR = false;
                 if (isDuplicateRef) {
                     btn.disabled = true;
                     btn.textContent = 'Duplicate Receipt Blocked';
+                    btn.className = 'w-full py-3.5 rounded-xl bg-rose-200 text-rose-700 font-extrabold text-sm transition cursor-not-allowed';
+                } else if (!detectedRefNumber) {
+                    btn.disabled = true;
+                    btn.textContent = 'No Reference No. Detected';
                     btn.className = 'w-full py-3.5 rounded-xl bg-rose-200 text-rose-700 font-extrabold text-sm transition cursor-not-allowed';
                 } else {
                     btn.disabled = false;
@@ -1430,7 +1443,12 @@
         }
 
         function submitOrder() {
-            if (!uploadedScreenshotFile || isScanningOCR || isDuplicateRef) return;
+            if (!uploadedScreenshotFile || isScanningOCR || isDuplicateRef || !detectedRefNumber) {
+                if (!detectedRefNumber && !isScanningOCR && !isDuplicateRef) {
+                    openToast('Walang na-detect na Reference No. Paki-upload ng mas malinaw na receipt.');
+                }
+                return;
+            }
             const user = document.getElementById('roblox-username').value.trim().replace(/^@/, '');
             const orderId = 'KZ-2026-' + Math.floor(1000 + Math.random() * 9000);
             const dateStr = new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
