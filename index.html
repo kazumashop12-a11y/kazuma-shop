@@ -876,7 +876,7 @@
         const GAS_CHAT_URL = 'https://script.google.com/macros/s/AKfycby5g78ZNiv-2__OI5uXwFttQOktcoD8MUryrxRz_zN3ujAF-fiCiiU5Dv9ZOW1WjrVVPg/exec';
         const GOOGLE_CLIENT_ID = '1075154070186-652d0cbkv2hv7uckln6cpgt7dfm9r2ou.apps.googleusercontent.com';
 
-        const ROBUX_PACKAGES = [50, 100, 200, 300, 400, 500, 600, 800, 1000];
+        const ROBUX_PACKAGES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
         const PAYMENT_QR = {
             GCash: 'gcash-qr.jpg',
             Maya: 'maya-qr.jpg'
@@ -1242,7 +1242,7 @@
                         }
                     } else {
                         // Maya Reference ID can be alphanumeric (e.g. 689C04F47CF9, XXXX-XXXX-XXXX) OR numeric (12-16 digits)
-                        const mayaLabel = upperText.match(/(?:REFERENCE\s*(?:ID|NO\.?|NUMBER)|REF\.?\s*(?:ID|NO\.?|NUMBER)?|TRANSACTION\s*(?:ID|NO\.?))\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{6,24})/i);
+                        const mayaLabel = upperText.match(/(?:REFERENCE\s*ID|REF\.?\s*ID|REFERENCE\s*(?:NO\.?|NUMBER)|REF\.?\s*(?:NO\.?|NUMBER)?|TRANSACTION\s*(?:ID|NO\.?))\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\s]{6,24})/i);
                         if (mayaLabel && mayaLabel[1]) {
                             const linePart = mayaLabel[1].split('\n')[0].replace(/[\s\-]/g, '');
                             if (linePart.length >= 8 && linePart.length <= 22 && /\d/.test(linePart)) {
@@ -1288,9 +1288,9 @@
                             } catch (chkErr) {}
                         }
 
-                        statusText.textContent = 'Reference No. verified!';
+                        statusText.textContent = 'Reference ID verified!';
                         statusText.className = 'text-[11px] font-semibold text-emerald-600 mt-0.5';
-                        badge.textContent = `✓ Ref No: ${detectedRefNumber}`;
+                        badge.textContent = selectedPayment === 'Maya' ? `✓ Reference ID: ${detectedRefNumber}` : `✓ Ref No: ${detectedRefNumber}`;
                         badge.className = 'rounded-lg px-2.5 py-1.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
                         badge.classList.remove('hidden');
                     } else {
