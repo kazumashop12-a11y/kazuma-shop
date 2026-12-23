@@ -1905,8 +1905,8 @@
         ];
 
         const SEEDED_USER_PREFIXES = [
-            'kzm', 'mika', 'jaden', 'kyle', 'aldrin', 'bryan', 'chris', 'danilo', 'elijah', 'franco',
-            'gabriel', 'hannah', 'izumi', 'joshua', 'kevin', 'liam', 'marko', 'nathan', 'paolo', 'rafael',
+            'aaron', 'mika', 'jaden', 'kyle', 'aldrin', 'bryan', 'chris', 'danilo', 'elijah', 'franco',
+            'gabriel', 'hannah', 'jeric', 'joshua', 'kevin', 'liam', 'marko', 'nathan', 'paolo', 'rafael',
             'sam', 'trisha', 'vincent', 'zack', 'xander', 'drake', 'ryan', 'seth', 'tyler', 'lucas',
             'andrei', 'bea', 'carl', 'drei', 'enzo', 'faye', 'gian', 'harold', 'ivan', 'jelo'
         ];
@@ -1935,9 +1935,6 @@
                         : (isThreeStar
                             ? SEEDED_THREE_STAR_COMMENTS[(i === 12 ? 0 : i === 41 ? 1 : i === 73 ? 2 : i === 89 ? 3 : 4)]
                             : SEEDED_VOUCH_COMMENTS[(i * 5 + Math.floor(i / 4)) % SEEDED_VOUCH_COMMENTS.length]));
-                const daysAgo = Math.floor(i * 1.4) + 1;
-                const d = new Date(Date.now() - daysAgo * 86400000);
-                const dateStr = d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
                 const emailNum = (i * 19 + 13) % 97;
                 const email = `${p}${starsMask}${s}${emailNum}@gmail.com`;
                 list.push({
@@ -1946,7 +1943,6 @@
                     robux: pkg,
                     stars: stars,
                     comment: comment,
-                    date: dateStr,
                     isSeeded: true
                 });
             }
@@ -2029,7 +2025,6 @@
                         <div class="text-xs shrink-0">${renderStarsHtml(v.stars)}</div>
                     </div>
                     ${v.comment ? `<p class="text-[11px] font-medium text-slate-600 leading-snug">${String(v.comment).replace(/</g, '&lt;')}</p>` : ''}
-                    <div class="text-[10px] font-medium text-slate-400">${v.date || ''}</div>
                 </div>
             `;
             }).join('');
