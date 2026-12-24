@@ -570,38 +570,6 @@
             </button>
         </div>
 
-        <!-- Customer Vouches / Reviews Area -->
-        <section id="vouches-section" class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 animate-section delay-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2">
-                    <div id="total-orders-badge" class="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal-600 font-extrabold text-xs flex items-center gap-1.5">
-                        <span>🛒</span>
-                        <span id="total-orders-count">1,808</span>
-                        <span class="text-royal-500/80 font-semibold">orders</span>
-                    </div>
-                    <div id="vouch-summary-badge" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs flex items-center gap-1.5">
-                        <span>★</span>
-                        <span id="vouch-avg-text">5.0</span>
-                        <span class="text-amber-600/70 font-semibold">(<span id="vouch-total-count">0</span> vouches)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Star Filter Buttons (All, 5★ - 1★) -->
-            <div id="vouch-filter-bar" class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="setVouchFilter('all')" data-filter="all" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-royal-600 text-white border border-royal-600 transition shadow-sm">All</button>
-                <button type="button" onclick="setVouchFilter(5)" data-filter="5" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition">5 ★</button>
-                <button type="button" onclick="setVouchFilter(4)" data-filter="4" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition">4 ★</button>
-                <button type="button" onclick="setVouchFilter(3)" data-filter="3" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition">3 ★</button>
-                <button type="button" onclick="setVouchFilter(2)" data-filter="2" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition">2 ★</button>
-                <button type="button" onclick="setVouchFilter(1)" data-filter="1" class="vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition">1 ★</button>
-            </div>
-
-            <div id="vouches-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-0.5">
-                <div class="col-span-full text-center text-xs text-slate-500 py-6">Loading verified vouches...</div>
-            </div>
-        </section>
-
         <!-- Operating Hours & Contact Footer -->
         <footer class="glass-card rounded-2xl p-4 sm:p-5 mt-2 animate-section delay-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center text-xs">
@@ -847,37 +815,6 @@
         </div>
     </div>
 
-    <!-- RATE / VOUCH MODAL (Required for Completed Orders Before Next Order) -->
-    <div id="vouch-modal" class="modal-backdrop fixed inset-0 z-[55] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-3.5 bg-gradient-to-r from-navy-900 to-royal-600 text-white flex items-center justify-between">
-                <h3 class="font-extrabold text-sm flex items-center gap-1.5">⭐ Rate Your Order</h3>
-                <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">Required</span>
-            </div>
-            <div class="p-5 space-y-4 text-center">
-                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 font-semibold">
-                    Complete na ang order mong <strong id="vouch-order-id" class="text-navy-900">KZ-2026-XXXX</strong> (<span id="vouch-order-robux">50 Robux</span>)!<br />
-                    <span class="text-[11px] font-medium text-emerald-700">Mag-rate muna (1–5 stars) bago ka makapag-order ulit.</span>
-                </div>
-
-                <div class="flex items-center justify-center gap-2" id="vouch-stars-picker">
-                    <button type="button" onclick="selectVouchStar(1)" class="vouch-star-btn text-3xl text-slate-300 hover:scale-110 transition">★</button>
-                    <button type="button" onclick="selectVouchStar(2)" class="vouch-star-btn text-3xl text-slate-300 hover:scale-110 transition">★</button>
-                    <button type="button" onclick="selectVouchStar(3)" class="vouch-star-btn text-3xl text-slate-300 hover:scale-110 transition">★</button>
-                    <button type="button" onclick="selectVouchStar(4)" class="vouch-star-btn text-3xl text-slate-300 hover:scale-110 transition">★</button>
-                    <button type="button" onclick="selectVouchStar(5)" class="vouch-star-btn text-3xl text-slate-300 hover:scale-110 transition">★</button>
-                </div>
-                <div id="vouch-star-label" class="text-xs font-extrabold text-amber-600">Pumili ng 1 to 5 stars</div>
-
-                <textarea id="vouch-comment-input" rows="2" maxlength="250" placeholder="Optional: Kamusta ang order mo? (e.g. Legit, mabilis na-send!)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-500/40 resize-none"></textarea>
-
-                <button type="button" id="submit-vouch-btn" onclick="submitVouch()" disabled class="w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-xs transition cursor-not-allowed">
-                    Select Stars to Submit Vouch
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Floating Help Center Chat Widget -->
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 pointer-events-none">
         <div id="chat-window" class="w-[330px] sm:w-[360px] rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col" style="height: 440px;">
@@ -957,9 +894,6 @@
         let hasRenderedPackages = false;
         let isAdminOnline = true;
         let packageStock = {}; // true = in stock, false = sold out
-        let ratedOrderIds = JSON.parse(localStorage.getItem('kazuma_rated_orders') || '[]');
-        let pendingVouchOrder = null;
-        let selectedVouchStars = 0;
 
         function formatPHP(val) {
             return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1167,11 +1101,29 @@
                 return;
             }
 
-            if (pendingVouchOrder) {
-                openVouchModal(pendingVouchOrder);
-                openToast('I-rate muna ang huli mong completed order bago mag-order ulit.');
+            const usernameInput = document.getElementById('roblox-username');
+            const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
+
+            if (!user) {
+                openToast('Paki-enter muna ang Roblox username mo.');
+                if (usernameInput) usernameInput.focus();
                 return;
             }
+
+            const ageConfirm = document.getElementById('age-confirm-checkbox');
+            if (ageConfirm) ageConfirm.checked = false;
+            openModal('age-warning-modal');
+        }
+
+        function confirmAgeAndProceed() {
+            const ageConfirm = document.getElementById('age-confirm-checkbox');
+            if (!ageConfirm || !ageConfirm.checked) {
+                openToast('Paki-check muna ang 16+ confirmation box.');
+                if (ageConfirm) ageConfirm.focus();
+                return;
+            }
+
+            closeModal('age-warning-modal');
 
             const usernameInput = document.getElementById('roblox-username');
             const user = usernameInput ? usernameInput.value.trim().replace(/^@/, '') : '';
@@ -1834,331 +1786,6 @@
             localStorage.setItem('kazuma_dark_mode', isDark ? '1' : '0');
         }
 
-        function maskUsername(name) {
-            const clean = String(name || 'buyer').replace(/^@/, '');
-            if (clean.length <= 2) return '@' + clean[0] + '*';
-            return '@' + clean.slice(0, 2) + '***' + clean.slice(-1);
-        }
-
-        function maskEmail(email) {
-            const clean = String(email || '').trim().toLowerCase();
-            if (!clean || !clean.includes('@')) return '';
-            const parts = clean.split('@');
-            const local = parts[0];
-            const domain = parts[1];
-            const visible = local.length <= 2 ? local[0] : local.slice(0, 2);
-            const endChar = local.length > 3 ? local.slice(-1) : '';
-            return `${visible}***${endChar}@${domain}`;
-        }
-
-        // Seeded baseline stats from previous completed orders
-        const BASE_ORDER_COUNT = 1808;
-        const BASE_VOUCH_COUNT = 1100;
-        const BASE_STAR_AVERAGE = 4.9;
-        const SEEDED_VOUCH_COMMENTS = [
-            'Legit, dumating agad yung Robux ko.',
-            'Smooth transaction, 10 out of 10 seller.',
-            'Trusted seller, dito na ako lagi nagpapa load.',
-            'Fast delivery, 2 mins lang na receive ko na.',
-            'Super legit at mura pa kumpara sa iba.',
-            'Salamat po, safe na safe, username lang hiningi.',
-            'Smooth lang ng process, automatic pa yung Ref No.',
-            'Legit, order ulit ako next week.',
-            'Trusted shop, hindi ka magsisisi dito.',
-            'Mabilis mag respond at legit talaga.',
-            'Vouch, first time buyer, sobrang smooth ng transaction.',
-            'Sulit yung rate, zero fee pa sa GCash.',
-            'Legit, kumpleto yung Robux na dumating.',
-            'Napakabilis ng delivery, solid 5 stars.',
-            'Trusted seller sa PH, recommended.',
-            'Salamat kazuma.shop, smooth at safe.',
-            'Hindi scam, totoo talaga na mura at mabilis.',
-            'Vouch for kazuma.shop, instant process.',
-            'Repeat buyer na ako dito, laging legit.',
-            'Easy payment via Maya, smooth transaction.',
-            'Legit, akala ko matatagalan pero mabilis pala.',
-            'Best Robux shop, trusted and fast.',
-            '5 stars, walang hassle ang pag order.',
-            'Safe at secure, salamat sa mabilis na send.'
-        ];
-
-        const SEEDED_ONE_STAR_COMMENTS = [
-            'Natagalan dumating yung order ko, akala ko na scam na ako, di pala ako nakatingin sa 8PM to 10PM operating hours.',
-            '1 star muna kasi ang tagal ng process, nag order pala ako ng umaga pero gabi pa sila nag ooperate. Dumating naman eventually.',
-            'Naghintay ako ng ilang oras kasi outside operating hours ako nagbayad. Okay naman sana kaso matagal.',
-            'Tagal dumating, sa hapon pa ako nag order pero 8PM pa pala open. Legit naman na receive ko rin.'
-        ];
-
-        const SEEDED_TWO_STAR_COMMENTS = [
-            'Medyo natagalan yung send kasi mali pala ako ng username na nalagay, buti naayos din.',
-            'Okay naman pero naghintay ako bago na process, sana mas maging mabilis next time.',
-            'Legit naman pero natagalan ako sa paghihintay ng reply, dumating din naman sa huli.',
-            'Na receive ko naman yung Robux kaso mejo matagal bago nag complete.'
-        ];
-
-        const SEEDED_THREE_STAR_COMMENTS = [
-            'Okay naman, legit, medyo naghintay lang ng konti kasi peak hours.',
-            'Dumating naman yung Robux, sakto lang yung bilis ng transaction.',
-            'Legit seller, sana mag open din sila ng mas maaga para di na maghintay ng gabi.',
-            'Goods naman, smooth naman kaso naghintay ako ng mga ilang minuto bago na send.',
-            'Okay yung presyo, mura siya, medyo natagalan lang konti sa verification.'
-        ];
-
-        const SEEDED_USER_PREFIXES = [
-            'aaron', 'mika', 'jaden', 'kyle', 'aldrin', 'bryan', 'chris', 'danilo', 'elijah', 'franco',
-            'gabriel', 'hannah', 'jeric', 'joshua', 'kevin', 'liam', 'marko', 'nathan', 'paolo', 'rafael',
-            'sam', 'trisha', 'vincent', 'zack', 'xander', 'drake', 'ryan', 'seth', 'tyler', 'lucas',
-            'andrei', 'bea', 'carl', 'drei', 'enzo', 'faye', 'gian', 'harold', 'ivan', 'jelo'
-        ];
-        const SEEDED_USER_SUFFIXES = [
-            'x', 'z', 'k', 'm', 'n', 'r', 's', 't', 'v', 'y',
-            '2', '3', '4', '5', '6', '7', '8', '9', '0',
-            '12', '24', '07', '99', '88', 'ph', 'qt', 'gg', 'rx', 'yz'
-        ];
-        const SEEDED_PACKAGES = ['50 Robux', '100 Robux', '200 Robux', '300 Robux', '400 Robux', '500 Robux', '600 Robux', '700 Robux', '800 Robux', '900 Robux', '1,000 Robux'];
-
-        function buildSeededVouches(count = 150) {
-            const list = [];
-            for (let i = 0; i < count; i++) {
-                const p = SEEDED_USER_PREFIXES[(i * 7 + Math.floor(i / 3)) % SEEDED_USER_PREFIXES.length];
-                const s = SEEDED_USER_SUFFIXES[(i * 11 + (i % 5) * 3) % SEEDED_USER_SUFFIXES.length];
-                const starsMask = (i % 4 === 0) ? '****' : ((i % 3 === 0) ? '***' : '**');
-                const pkg = SEEDED_PACKAGES[(i * 3) % SEEDED_PACKAGES.length];
-                const isOneStar = (i === 18 || i === 57 || i === 98 || i === 134);
-                const isTwoStar = (i === 24 || i === 66 || i === 108 || i === 142);
-                const isThreeStar = (i === 12 || i === 41 || i === 73 || i === 89 || i === 119);
-                const stars = isOneStar ? 1 : (isTwoStar ? 2 : (isThreeStar ? 3 : ((i % 13 === 0) ? 4 : 5)));
-                const comment = isOneStar
-                    ? SEEDED_ONE_STAR_COMMENTS[(i === 18 ? 0 : i === 57 ? 1 : i === 98 ? 2 : 3)]
-                    : (isTwoStar
-                        ? SEEDED_TWO_STAR_COMMENTS[(i === 24 ? 0 : i === 66 ? 1 : i === 108 ? 2 : 3)]
-                        : (isThreeStar
-                            ? SEEDED_THREE_STAR_COMMENTS[(i === 12 ? 0 : i === 41 ? 1 : i === 73 ? 2 : i === 89 ? 3 : 4)]
-                            : SEEDED_VOUCH_COMMENTS[(i * 5 + Math.floor(i / 4)) % SEEDED_VOUCH_COMMENTS.length]));
-                const emailNum = (i * 19 + 13) % 97;
-                const email = `${p}${starsMask}${s}${emailNum}@gmail.com`;
-                list.push({
-                    username: `${p}${starsMask}${s}`,
-                    email: email,
-                    robux: pkg,
-                    stars: stars,
-                    comment: comment,
-                    isSeeded: true
-                });
-            }
-            return list;
-        }
-
-        const SEEDED_VOUCHES = buildSeededVouches(150);
-        let currentVouchFilter = 'all';
-        let lastVouchesState = { vouches: [], avg: BASE_STAR_AVERAGE, total: 0 };
-
-        function setVouchFilter(filter) {
-            currentVouchFilter = filter;
-            document.querySelectorAll('.vouch-filter-btn').forEach(btn => {
-                const isActive = String(btn.getAttribute('data-filter')) === String(filter);
-                if (isActive) {
-                    btn.className = 'vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-royal-600 text-white border border-royal-600 transition shadow-sm';
-                } else {
-                    btn.className = 'vouch-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition';
-                }
-            });
-            renderVouches(lastVouchesState.vouches, lastVouchesState.avg, lastVouchesState.total);
-        }
-
-        function renderStarsHtml(count) {
-            const n = Math.min(5, Math.max(1, Number(count) || 5));
-            return '<span class="text-amber-400 tracking-tight">' + '★'.repeat(n) + '</span>' +
-                   '<span class="text-slate-300 tracking-tight">' + '★'.repeat(5 - n) + '</span>';
-        }
-
-        function renderVouches(vouches, avg, total) {
-            const list = document.getElementById('vouches-list');
-            const avgEl = document.getElementById('vouch-avg-text');
-            const totalEl = document.getElementById('vouch-total-count');
-            const ordersEl = document.getElementById('total-orders-count');
-            if (!list) return;
-
-            lastVouchesState = { vouches, avg, total };
-
-            const realVouches = Array.isArray(vouches) ? vouches : [];
-            const realTotal = Number(total) || realVouches.length;
-            const combinedTotal = BASE_VOUCH_COUNT + realTotal;
-            const combinedOrders = BASE_ORDER_COUNT + realTotal;
-
-            let combinedAvg = BASE_STAR_AVERAGE;
-            if (realTotal > 0 && avg > 0) {
-                combinedAvg = ((BASE_VOUCH_COUNT * BASE_STAR_AVERAGE) + (realTotal * Number(avg))) / combinedTotal;
-            }
-
-            if (avgEl) avgEl.textContent = combinedAvg.toFixed(1);
-            if (totalEl) totalEl.textContent = combinedTotal.toLocaleString();
-            if (ordersEl) ordersEl.textContent = combinedOrders.toLocaleString();
-
-            const combinedList = [...realVouches, ...SEEDED_VOUCHES];
-            const filteredList = (currentVouchFilter === 'all')
-                ? combinedList
-                : combinedList.filter(v => Number(v.stars) === Number(currentVouchFilter));
-
-            if (filteredList.length === 0) {
-                list.innerHTML = `<div class="col-span-full text-center text-xs font-semibold text-slate-500 py-6">Walang ${currentVouchFilter}-star review sa ngayon.</div>`;
-                return;
-            }
-
-            list.innerHTML = filteredList.map(v => {
-                const displayUser = v.isSeeded ? v.username : maskUsername(v.username);
-                const maskedMail = v.email ? maskEmail(v.email) : maskEmail(`${String(v.username || 'buyer').replace(/^@/, '')}@gmail.com`);
-                const initial = (String(displayUser).replace(/^@/, '')[0] || 'B').toUpperCase();
-                return `
-                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-royal-500 to-navy-800 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
-                                ${initial}
-                            </div>
-                            <div class="leading-tight min-w-0">
-                                <div class="text-xs font-extrabold text-navy-900 truncate">${displayUser}</div>
-                                <div class="text-[10px] font-medium text-slate-400 truncate">${maskedMail}</div>
-                                <div class="text-[10px] font-semibold text-emerald-600 flex items-center gap-1">✓ Verified • ${v.robux || 'Robux'}</div>
-                            </div>
-                        </div>
-                        <div class="text-xs shrink-0">${renderStarsHtml(v.stars)}</div>
-                    </div>
-                    ${v.comment ? `<p class="text-[11px] font-medium text-slate-600 leading-snug">${String(v.comment).replace(/</g, '&lt;')}</p>` : ''}
-                </div>
-            `;
-            }).join('');
-        }
-
-        function selectVouchStar(star) {
-            selectedVouchStars = star;
-            const labels = {
-                1: '1/5 - Needs Improvement',
-                2: '2/5 - Okay lang',
-                3: '3/5 - Good!',
-                4: '4/5 - Very Good! 💙',
-                5: '5/5 - Legit & Super Fast! 🔥'
-            };
-            document.querySelectorAll('.vouch-star-btn').forEach((btn, idx) => {
-                if (idx < star) {
-                    btn.classList.remove('text-slate-300');
-                    btn.classList.add('text-amber-400');
-                } else {
-                    btn.classList.add('text-slate-300');
-                    btn.classList.remove('text-amber-400');
-                }
-            });
-            document.getElementById('vouch-star-label').textContent = labels[star] || '';
-            const submitBtn = document.getElementById('submit-vouch-btn');
-            submitBtn.disabled = false;
-            submitBtn.textContent = `Submit ${star}-Star Vouch`;
-            submitBtn.className = 'w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-xs transition shadow-md cursor-pointer';
-        }
-
-        function openVouchModal(order) {
-            pendingVouchOrder = order;
-            selectedVouchStars = 0;
-            document.getElementById('vouch-order-id').textContent = order.orderId;
-            document.getElementById('vouch-order-robux').textContent = order.robux || 'Robux';
-            document.getElementById('vouch-comment-input').value = '';
-            document.getElementById('vouch-star-label').textContent = 'Pumili ng 1 to 5 stars';
-            document.querySelectorAll('.vouch-star-btn').forEach(btn => {
-                btn.classList.add('text-slate-300');
-                btn.classList.remove('text-amber-400');
-            });
-            const submitBtn = document.getElementById('submit-vouch-btn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Select Stars to Submit Vouch';
-            submitBtn.className = 'w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-xs transition cursor-not-allowed';
-            openModal('vouch-modal');
-        }
-
-        async function submitVouch() {
-            if (!pendingVouchOrder || selectedVouchStars < 1) return;
-            const comment = document.getElementById('vouch-comment-input').value.trim();
-            const submitBtn = document.getElementById('submit-vouch-btn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Submitting...';
-
-            const payload = {
-                action: 'submit_vouch',
-                orderId: pendingVouchOrder.orderId,
-                username: pendingVouchOrder.username,
-                robux: pendingVouchOrder.robux,
-                stars: selectedVouchStars,
-                comment: comment,
-                email: currentUserEmail || ''
-            };
-
-            try {
-                if (GAS_CHAT_URL) {
-                    await fetch(GAS_CHAT_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(payload)
-                    });
-                }
-            } catch (e) {}
-
-            const oid = String(pendingVouchOrder.orderId).toUpperCase();
-            if (!ratedOrderIds.includes(oid)) {
-                ratedOrderIds.push(oid);
-                localStorage.setItem('kazuma_rated_orders', JSON.stringify(ratedOrderIds));
-            }
-            pendingVouchOrder = null;
-            closeModal('vouch-modal');
-            openToast('Salamat sa vouch mo! Pwede ka na ulit mag-order. 💙');
-            fetchVouches();
-        }
-
-        async function checkUnratedCompletedOrders() {
-            if (!currentUserEmail || !GAS_CHAT_URL) return;
-            try {
-                const res = await fetch(GAS_CHAT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'my_orders', email: currentUserEmail })
-                });
-                const data = await res.json();
-                if (!data.ok || !Array.isArray(data.orders)) return;
-
-                const unrated = data.orders.find(o => {
-                    const isComplete = String(o.status || '').toLowerCase().includes('complete');
-                    const oid = String(o.orderId || '').toUpperCase();
-                    return isComplete && oid && !ratedOrderIds.includes(oid);
-                });
-
-                if (unrated) {
-                    openVouchModal(unrated);
-                } else {
-                    pendingVouchOrder = null;
-                }
-            } catch (e) {}
-        }
-
-        async function fetchVouches() {
-            // Show baseline 1,100 vouches & 150 comments immediately before API finishes
-            renderVouches([], BASE_STAR_AVERAGE, 0);
-            if (!GAS_CHAT_URL) return;
-            try {
-                const res = await fetch(GAS_CHAT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'get_vouches' })
-                });
-                const data = await res.json();
-                if (data.ok) {
-                    if (Array.isArray(data.ratedOrderIds)) {
-                        const merged = new Set([...ratedOrderIds, ...data.ratedOrderIds.map(x => String(x).toUpperCase())]);
-                        ratedOrderIds = Array.from(merged);
-                        localStorage.setItem('kazuma_rated_orders', JSON.stringify(ratedOrderIds));
-                    }
-                    renderVouches(data.vouches || [], data.average || 0, data.total || 0);
-                }
-            } catch (e) {}
-            checkUnratedCompletedOrders();
-        }
-
         if (currentUserEmail) {
             document.getElementById('nav-account-label').textContent = currentUserEmail.split('@')[0];
         }
@@ -2166,7 +1793,6 @@
         if (savedTheme === '1') applyDarkMode(true);
         applyAdminStatus();
         fetchStoreStatus();
-        fetchVouches();
         setInterval(fetchStoreStatus, 30000);
         buildSnow();
         renderPackages();
