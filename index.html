@@ -1795,9 +1795,13 @@
         }
 
         function renderOrderCard(o) {
-            const isCancel = String(o.status || '').toLowerCase().includes('cancel');
+            const rawStatus = String(o.status || 'Pending');
+            const isCancel = rawStatus.toLowerCase().includes('cancel');
+            const cancelReason = rawStatus.includes(' - ')
+                ? rawStatus.split(' - ').slice(1).join(' - ').trim()
+                : 'Walang totoong payment na na-receive o ibang receipt ang na-send.';
             const cancelNote = isCancel
-                ? `<div class="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-2 py-1 mt-1">Walang totoong payment na na-receive o ibang receipt ang na-send.</div>`
+                ? `<div class="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-2 py-1 mt-1">${cancelReason}</div>`
                 : '';
             return `
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">
