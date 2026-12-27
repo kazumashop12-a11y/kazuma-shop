@@ -1263,7 +1263,16 @@ a[aria-label="Contact on TikTok"],div.fixed.bottom-5.right-5{bottom:84px!importa
             closeModal('payment-modal');
         }
 
+        async function blockIfSoldOut() {
+            await fetchStoreStatus();
+            if (packageStock[selectedAmount] !== false) return false;
+            ['age-warning-modal', 'limit-warning-modal', 'final-check-modal'].forEach(closeModal);
+            openToast('SOLD OUT na ang package na ito. Huwag muna magbayad.');
+            return true;
+        }
+
         async function openPaymentModal() {
+            if (await blockIfSoldOut()) return;
             requireFreshLogin(600);
             if (!currentUserEmail) {
                 openToast('Mag-login muna bago bumili ng Robux!');
@@ -1366,7 +1375,8 @@ a[aria-label="Contact on TikTok"],div.fixed.bottom-5.right-5{bottom:84px!importa
             openModal('final-check-modal');
         }
 
-        function confirmFinalAndShowQR() {
+        async function confirmFinalAndShowQR() {
+            if (await blockIfSoldOut()) return;
             const finalCheckbox = document.getElementById('final-confirm-checkbox');
             if (!finalCheckbox || !finalCheckbox.checked) {
                 openToast('I-check muna ang final confirmation bago makita ang Payment QR.');
