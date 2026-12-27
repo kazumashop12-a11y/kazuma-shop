@@ -793,18 +793,7 @@
                 <p id="google-setup-note" class="hidden text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 text-center leading-snug">
                     Paki-paste ang iyong <strong>GOOGLE_CLIENT_ID</strong> sa <code>index.html</code> para gumana ang Google popup.
                 </p>
-                <div class="relative flex py-1 items-center">
-                    <div class="flex-grow border-t border-slate-200"></div>
-                    <span class="flex-shrink mx-2 text-[10px] font-bold text-slate-400 uppercase">or fallback</span>
-                    <div class="flex-grow border-t border-slate-200"></div>
-                </div>
-                <div class="space-y-1">
-                    <label for="login-email" class="block text-xs font-bold text-navy-900">Gmail Address</label>
-                    <input id="login-email" type="email" placeholder="yourname@gmail.com" onkeydown="if(event.key==='Enter') fakeLogin()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
-                    <p id="login-error" class="hidden text-[11px] font-bold text-rose-600"></p>
-                </div>
-                <button type="button" onclick="fakeLogin()" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition">Continue with Gmail</button>
-                <p class="text-[10px] text-slate-500 text-center">Tanging valid <strong>@gmail.com</strong> address lang ang tinatanggap.</p>
+                <p class="text-[10px] text-slate-500 text-center">Tanging verified <strong>@gmail.com</strong> account lang ang tinatanggap.</p>
             </div>
             <div id="login-account-view" class="hidden p-5 space-y-3 text-center">
                 <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center">G</div>
@@ -1241,6 +1230,7 @@
         }
 
         async function openPaymentModal() {
+            requireFreshLogin(600);
             if (!currentUserEmail) {
                 openToast('Mag-login muna bago bumili ng Robux!');
                 openModal('login-modal');
@@ -1601,6 +1591,24 @@
             return JSON.parse(jsonPayload);
         }
 
+        // Google ID token (expires after about 1 hour)
+        function getIdToken(minSeconds = 0) {
+            const token = localStorage.getItem('kazuma_id_token') || '';
+            try {
+                if (decodeJwtResponse(token).exp * 1000 > Date.now() + minSeconds * 1000) return token;
+            } catch (e) {}
+            return '';
+        }
+
+        function requireFreshLogin(minSeconds = 0) {
+            if (currentUserEmail && !getIdToken(minSeconds)) {
+                currentUserEmail = '';
+                localStorage.removeItem('kazuma_user_email');
+                localStorage.removeItem('kazuma_id_token');
+                document.getElementById('nav-account-label').textContent = 'Login';
+            }
+        }
+
         function handleGoogleCredential(response) {
             try {
                 if (!response || !response.credential) {
@@ -1608,9 +1616,11 @@
                 }
                 const payload = decodeJwtResponse(response.credential);
                 const email = String(payload.email || '').toLowerCase();
-                if (!email) {
-                    throw new Error('No email in Google response');
+                if (!email.endsWith('@gmail.com') || !payload.email_verified) {
+                    openToast('Verified @gmail.com account lang ang pwede.');
+                    return;
                 }
+                localStorage.setItem('kazuma_id_token', response.credential);
                 currentUserEmail = email;
                 localStorage.setItem('kazuma_user_email', email);
                 document.getElementById('nav-account-label').textContent = (payload.given_name || email.split('@')[0]);
@@ -1668,38 +1678,11 @@
             }
         }
 
-        function fakeLogin() {
-            const input = document.getElementById('login-email');
-            const errEl = document.getElementById('login-error');
-            const email = input.value.trim().toLowerCase();
-            const gmailRegex = /^[a-z0-9](?:[a-z0-9.]{4,28}[a-z0-9])?@gmail\.com$/;
-
-            if (!email) {
-                errEl.textContent = 'Paki-enter ang Gmail address mo.';
-                errEl.classList.remove('hidden');
-                input.focus();
-                return;
-            }
-            if (!gmailRegex.test(email) || email.includes('..')) {
-                errEl.textContent = 'Valid @gmail.com address lang ang pwede (hal. juan.delacruz@gmail.com).';
-                errEl.classList.remove('hidden');
-                input.focus();
-                return;
-            }
-
-            errEl.classList.add('hidden');
-            currentUserEmail = email;
-            localStorage.setItem('kazuma_user_email', email);
-            document.getElementById('nav-account-label').textContent = email.split('@')[0];
-            closeModal('login-modal');
-            openToast(`Welcome back, ${email.split('@')[0]}!`);
-        }
-
         function logoutUser() {
             currentUserEmail = '';
             localStorage.removeItem('kazuma_user_email');
+            localStorage.removeItem('kazuma_id_token');
             document.getElementById('nav-account-label').textContent = 'Login';
-            document.getElementById('login-email').value = '';
             updateLoginModalView();
             closeModal('login-modal');
             openToast('Signed out na.');
@@ -1746,7 +1729,7 @@
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(orderPayload)
+                    body: JSON.stringify({ ...orderPayload, idToken: getIdToken() })
                 }).catch(() => {});
             }
 
@@ -1824,6 +1807,7 @@
             const list = document.getElementById('my-orders-list');
             const emailLabel = document.getElementById('my-orders-email');
             if (!sec || !list) return;
+            requireFreshLogin();
 
             if (!currentUserEmail) {
                 sec.classList.add('hidden');
@@ -1842,7 +1826,7 @@
                 try {
                     const response = await fetch(GAS_CHAT_URL, {
                         method: 'POST',
-                        body: JSON.stringify({ action: 'my_orders', email: currentUserEmail })
+                        body: JSON.stringify({ action: 'my_orders', email: currentUserEmail, idToken: getIdToken() })
                     });
                     const data = await response.json();
                     if (data.ok && Array.isArray(data.orders) && data.orders.length > 0) {
@@ -2315,7 +2299,8 @@
                 robux: pendingVouchOrder.robux,
                 stars: selectedVouchStars,
                 comment: comment,
-                email: currentUserEmail || ''
+                email: currentUserEmail || '',
+                idToken: getIdToken()
             };
 
             try {
@@ -2345,7 +2330,7 @@
                 const res = await fetch(GAS_CHAT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'my_orders', email: currentUserEmail })
+                    body: JSON.stringify({ action: 'my_orders', email: currentUserEmail, idToken: getIdToken() })
                 });
                 const data = await res.json();
                 if (!data.ok || !Array.isArray(data.orders)) return;
@@ -2386,6 +2371,7 @@
             checkUnratedCompletedOrders();
         }
 
+        requireFreshLogin();
         if (currentUserEmail) {
             document.getElementById('nav-account-label').textContent = currentUserEmail.split('@')[0];
         }
