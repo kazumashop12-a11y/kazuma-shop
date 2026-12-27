@@ -339,6 +339,26 @@
         body.dark-mode ::-webkit-scrollbar-track { background: #0a162e; }
         body.dark-mode ::-webkit-scrollbar-thumb { background: #1e3a6e; }
     </style>
+<style>
+.tab-page{display:none}.tab-page.active{display:block}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:center;background:#0b1b3f;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#tabbar button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;color:#cbd5e1;font-size:11px;font-weight:700;padding:4px;border-radius:12px}
+#tabbar span{font-size:18px}#tabbar button.active{background:#2563eb;color:#fff}
+.tile{border:1px solid rgba(100,116,139,.25);border-radius:12px;padding:12px}
+a[aria-label="Contact on TikTok"],div.fixed.bottom-5.right-5{bottom:84px!important}
+</style>
+<style>
+#snow-layer>:not(canvas){display:none!important}
+#snow-layer{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(250,204,21,.14),transparent 35%),radial-gradient(circle at 85% 30%,rgba(236,72,153,.12),transparent 35%),radial-gradient(circle at 50% 90%,rgba(59,130,246,.18),transparent 45%)}
+.ny{font-weight:800;text-align:center;color:#eab308;text-shadow:0 0 12px rgba(250,204,21,.6);line-height:1.1;margin-bottom:80px}
+</style>
+<style>
+.ny2{font-weight:800;text-align:center;line-height:1;margin-bottom:190px;animation:nyfloat 3s ease-in-out infinite}
+.ny2 b{display:block;background:linear-gradient(90deg,#fde047,#fb7185,#c084fc,#38bdf8,#fde047);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(250,204,21,.7));animation:nyshine 4s linear infinite}
+@keyframes nyshine{to{background-position:-300% 0}}@keyframes nyfloat{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.ny2,.ny2 b{animation:none}}
+</style>
+<style>@media (max-width:768px){.glass-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}</style>
 </head>
 <body>
     <!-- Falling Snow Layer -->
@@ -437,6 +457,8 @@
             <span class="text-navy-800">Roblox Top Up</span>
         </div>
 
+<div id="page-home" class="tab-page space-y-4"><section class="rounded-2xl p-5 bg-gradient-to-br from-navy-900 to-royal-600 text-white shadow-lg space-y-2"><h2 class="text-xl font-extrabold">Welcome to kazuma.shop 👋</h2><p class="text-xs opacity-90">Fast and easy Robux top up via GCash or Maya.</p><div class="flex gap-2 pt-1"><button type="button" onclick="showTab('topup')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900">Top Up Now</button><button type="button" onclick="showTab('orders')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-royal-600 text-white">My Orders</button></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Level up your avatar 🎮</h3><p class="text-xs text-slate-600 leading-relaxed">Want a new avatar item or game pass? Pick a package, pay with GCash or Maya, and track your order right here. Simple, clear prices, and real support when you need it.</p></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Why choose kazuma.shop?</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">💰 Clear pricing</p><p class="text-xs text-slate-600">₱0.65 per Robux.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">🔒 No password needed</p><p class="text-xs text-slate-600">We only need your Roblox username.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">📦 Order tracking</p><p class="text-xs text-slate-600">All your orders are in the Orders tab.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">💬 Customer support</p><p class="text-xs text-slate-600">Message us on TikTok @kzmsh0p.</p></div></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Price List</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">50 Robux</p><p class="text-xs text-slate-600">₱32.50</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">100 Robux</p><p class="text-xs text-slate-600">₱65.00</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">500 Robux</p><p class="text-xs text-slate-600">₱325.00</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">1,000 Robux</p><p class="text-xs text-slate-600">₱650.00</p></div></div><button type="button" onclick="showTab('topup')" class="w-full py-3 rounded-xl text-sm font-extrabold bg-royal-600 text-white">💎 Buy Robux Now</button></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">What’s inside?</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">💎 Top Up</p><p class="text-xs text-slate-600 leading-relaxed">Choose a Robux package and pay.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">📦 Orders</p><p class="text-xs text-slate-600 leading-relaxed">Order status, order count and total spend.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">💬 Support</p><p class="text-xs text-slate-600 leading-relaxed">Help and contact via TikTok.</p></div></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">How to Order</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">1. Login</p><p class="text-xs text-slate-600 leading-relaxed">Sign in with your Gmail.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">2. Choose</p><p class="text-xs text-slate-600 leading-relaxed">Enter your Roblox username and pick a package.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">3. Pay</p><p class="text-xs text-slate-600 leading-relaxed">Upload your receipt and watch the status.</p></div></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Price & Payment</h3><p class="text-xs text-slate-600 leading-relaxed">₱0.65 per Robux on all packages. We accept GCash and Maya.</p></section><section class="glass-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">⚡ Fast delivery</p><p class="text-xs text-slate-600">Quick sending while the shop is Online.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">🛡️ Trusted website</p><p class="text-xs text-slate-600">Gmail login and a status for every order.</p></div></section></div><div id="page-orders" class="tab-page space-y-4"><section class="rounded-2xl p-5 bg-gradient-to-br from-navy-900 to-royal-600 text-white shadow-lg space-y-2"><h2 class="text-xl font-extrabold">My Orders</h2><p class="text-xs opacity-90">All orders under your Google account.</p></section><section class="glass-card rounded-2xl p-4 space-y-3"><button type="button" id="ord-refresh" onclick="refreshOrders(this)" class="tile w-full text-xs font-extrabold text-navy-900">🔄 Refresh status</button><div id="ord-stats" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div><p class="text-xs text-slate-600 leading-relaxed">Total spend counts Complete orders only.</p><div id="ord-list" class="space-y-2"></div></section></div><div id="page-support" class="tab-page space-y-4"><section class="rounded-2xl p-5 bg-gradient-to-br from-navy-900 to-royal-600 text-white shadow-lg space-y-2"><h2 class="text-xl font-extrabold">Support</h2><p class="text-xs opacity-90">Problem with your order? Message us.</p><a href="https://www.tiktok.com/@kzmsh0p" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900">Message @kzmsh0p on TikTok</a></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Before you message us</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="tile"><p class="text-xs font-extrabold text-navy-900">🆔 Order ID</p><p class="text-xs text-slate-600 leading-relaxed">Found on your receipt or in the Orders tab.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">🧾 Reference No.</p><p class="text-xs text-slate-600 leading-relaxed">From GCash or Maya.</p></div><div class="tile"><p class="text-xs font-extrabold text-navy-900">👤 Roblox username</p><p class="text-xs text-slate-600 leading-relaxed">The one used in your order.</p></div></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">FAQ</h3><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">Where is my order?</summary><p class="text-xs text-slate-600 leading-relaxed">Check its status in the Orders tab.</p></details><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">I entered the wrong username</summary><p class="text-xs text-slate-600 leading-relaxed">Message us right away with your Order ID.</p></details><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">Why was my order cancelled?</summary><p class="text-xs text-slate-600 leading-relaxed">The reason is shown in the order status.</p></details><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">Do you need my Roblox password?</summary><p class="text-xs text-slate-600 leading-relaxed">No. Never share your password or OTP with anyone.</p></details></section></div><div id="page-me" class="tab-page space-y-4"><section class="glass-card rounded-2xl p-5 flex items-center gap-3"><img id="me-pic" alt="" referrerpolicy="no-referrer" class="w-14 h-14 rounded-full hidden"><div class="min-w-0"><p id="me-name" class="text-sm font-extrabold text-navy-900"></p><p id="me-email" class="text-xs text-slate-500 break-all"></p></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Account</h3><div class="flex flex-wrap gap-2"><button type="button" id="me-login" onclick="openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-royal-600 text-white">Login</button><button type="button" id="me-logout" onclick="logoutUser()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white">Logout</button><button type="button" onclick="showTab('orders')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-royal-600 text-white">Orders ko</button></div></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Settings</h3><button type="button" onclick="toggleDarkMode()" class="tile w-full text-left text-xs font-bold text-navy-900">🌙 Dark / Light mode</button><button type="button" id="me-snow" onclick="toggleSnow()" class="tile w-full text-left text-xs font-bold text-navy-900"></button></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Privacy at safety</h3><p class="text-xs text-slate-600 leading-relaxed">We use your email to show your orders. Never share your password or OTP.</p></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Quick Buy Setup</h3><input id="me-rblx" maxlength="20" placeholder="Saved Roblox username" class="tile w-full text-xs text-slate-900" style="background:#fff"><select id="me-pay" class="tile w-full text-xs text-slate-900" style="background:#fff"><option value="GCash">GCash</option><option value="Maya">Maya</option></select><button type="button" id="me-save" onclick="saveBuySetup()" class="tile w-full text-left text-xs font-bold text-navy-900">💾 Save</button></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Display</h3><button type="button" id="me-big" onclick="togglePref('kazuma_big')" class="tile w-full text-left text-xs font-bold text-navy-900"></button><button type="button" id="me-trees" onclick="togglePref('kazuma_trees')" class="tile w-full text-left text-xs font-bold text-navy-900"></button><button type="button" id="me-sound" onclick="togglePref('kazuma_sound')" class="tile w-full text-left text-xs font-bold text-navy-900"></button></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Help</h3><button type="button"  onclick="openModal('howto-modal')" class="tile w-full text-left text-xs font-bold text-navy-900">📘 How to Buy</button><button type="button"  onclick="openModal('track-modal')" class="tile w-full text-left text-xs font-bold text-navy-900">🔎 Track Order</button><button type="button"  onclick="showTab('support')" class="tile w-full text-left text-xs font-bold text-navy-900">💬 Contact Support</button></section><section class="glass-card rounded-2xl p-4 sm:p-5 space-y-2"><h3 class="text-sm font-extrabold text-navy-900">Privacy & Terms</h3><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">Your data</summary><p class="text-xs text-slate-600">Your email, Roblox username and order details are used to process and show your orders.</p></details><details class="tile"><summary class="text-xs font-bold text-navy-900 cursor-pointer">Payments and refunds</summary><p class="text-xs text-slate-600">Once Robux is sent, it cannot be refunded. If we cannot send your order, message us about your payment.</p></details></section><button type="button"  onclick="clearPrefs()" class="tile w-full text-left text-xs font-bold text-navy-900">🧹 Clear saved settings on this device</button></div>
+<div id="page-topup" class="tab-page space-y-4">
         <!-- Hero Card -->
         <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 animate-section delay-1">
             <div class="flex items-center gap-4">
@@ -560,7 +582,7 @@
         <!-- Buy Now CTA -->
         <div class="pt-1">
             <button type="button" id="buy-now-btn" onclick="openPaymentModal()" class="buy-btn w-full rounded-2xl py-4 px-5 text-white font-extrabold text-base shadow-xl flex items-center justify-center gap-2.5">
-                <span>Buy Now</span>
+                <span id="buy-label">Buy Now</span>
                 <span class="opacity-60">•</span>
                 <span id="cta-summary" class="inline-flex items-center gap-1.5">50 Robux • ₱32.50</span>
             </button>
@@ -613,11 +635,11 @@
 
                 <div class="flex flex-col items-center sm:items-end gap-1.5">
                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Contact / Proofs</div>
-                    <a href="https://www.tiktok.com/@miyamura_izumi671" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition">
+                    <a href="https://www.tiktok.com/@kzmsh0p" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition">
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
                         </svg>
-                        <span>@miyamura_izumi671</span>
+                        <span>@kzmsh0p</span>
                     </a>
                 </div>
             </div>
@@ -625,7 +647,9 @@
                 © 2026 kazuma.shop. Not affiliated with Roblox Corporation. Double-check your @username before submitting payment.
             </div>
         </footer>
+</div>
     </main>
+    <nav id="tabbar"><button type="button" data-tab="home" onclick="showTab('home')"><span>🏠</span>Home</button><button type="button" data-tab="orders" onclick="showTab('orders')"><span>📦</span>Orders</button><button type="button" data-tab="topup" onclick="showTab('topup')"><span>💎</span>Top Up</button><button type="button" data-tab="support" onclick="showTab('support')"><span>💬</span>Support</button><button type="button" data-tab="me" onclick="showTab('me')"><span>👤</span>Me</button></nav>
 
     <!-- PAYMENT & RECEIPT MODAL -->
     <div id="payment-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -807,20 +831,30 @@
     </div>
 
     <!-- 16+ AGE WARNING MODAL -->
+    <div id="preorder-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3 text-center shadow-2xl">
+            <p class="text-4xl">⏳</p>
+            <h3 class="text-base font-extrabold text-slate-900">Pre-Order Notice</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Our admins are <strong>offline or busy</strong> right now, kaya <strong>baka matagalan</strong> ang order mo. Your Robux will be sent once an admin is available.</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeModal('preorder-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">Cancel</button>
+                <button type="button" onclick="closeModal('preorder-modal'); openModal('age-warning-modal');" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold">I Agree</button>
+            </div>
+        </div>
+    </div>
+
     <div id="age-warning-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border-2 border-red-500 overflow-hidden">
             <div class="px-5 py-3.5 bg-gradient-to-r from-red-700 to-rose-600 text-white flex items-center justify-between">
-                <h3 class="font-extrabold text-sm flex items-center gap-1.5">🚨 Warning 1 of 3: Account Age</h3>
+                <h3 class="font-extrabold text-sm flex items-center gap-1.5">🚨 Warning 1 of 3: Age Check</h3>
                 <button type="button" onclick="closeModal('age-warning-modal')" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold">✕</button>
             </div>
             <div class="p-5 space-y-4">
-                <div class="rounded-xl bg-red-50 border border-red-300 p-3.5 text-xs text-red-900 font-medium leading-relaxed">
-                    Ang Roblox account mo ay dapat <strong>16+ years old</strong> para makapag-send kami ng Robux sa account mo.
-                </div>
+                <div style="max-height:32vh;overflow-y:auto;text-align:left" class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2 text-xs text-slate-700"><p class="font-extrabold text-slate-900">How to check your age (16+)</p><ol style="list-style:decimal;padding-left:18px"><li>Open the Roblox app and log in.</li><li>Go to <strong>Settings</strong> (mobile: <strong>More</strong> › Settings).</li><li>Open <strong>Account Info</strong>.</li><li>Kung hindi pa age-checked, tap <strong>Verify my age</strong> and follow the instructions.</li><li>Check your age group. Dapat <strong>16 pataas</strong>.</li></ol><p>Note: Iba ang <strong>age</strong> ng user sa tagal ng account.</p></div>
 
                 <label class="flex items-start gap-2.5 cursor-pointer select-none">
                     <input id="age-confirm-checkbox" type="checkbox" onchange="updateWarningButtons()" class="mt-0.5 w-4 h-4 rounded border-red-400 text-red-600 focus:ring-red-500/40 cursor-pointer shrink-0" />
-                    <span class="text-xs font-bold text-slate-700 leading-snug">Confirm: 16+ years old na ang Roblox account ko.</span>
+                    <span class="text-xs font-bold text-slate-700 leading-snug">I checked: 16+ na ako sa Roblox account ko.</span>
                 </label>
 
                 <div class="flex gap-2.5 pt-1">
@@ -835,11 +869,11 @@
     <div id="limit-warning-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl border-2 border-red-500 overflow-hidden">
             <div class="px-5 py-3.5 bg-gradient-to-r from-red-700 to-rose-600 text-white flex items-center justify-between">
-                <h3 class="font-extrabold text-sm flex items-center gap-1.5">🚨 Warning 2 of 3: Daily Limit</h3>
+                <h3 class="font-extrabold text-sm flex items-center gap-1.5">🚨 Warning 2 of 3: Account Limit</h3>
                 <button type="button" onclick="closeModal('limit-warning-modal')" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold">✕</button>
             </div>
             <div class="p-5 space-y-4">
-                <label class="block rounded-2xl border border-red-300 bg-red-50/70 p-4 cursor-pointer select-none space-y-3">
+                <div style="max-height:32vh;overflow-y:auto;text-align:left" class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2 text-xs text-slate-700"><p class="font-extrabold text-slate-900">How to check your Robux limit</p><ol style="list-style:decimal;padding-left:18px"><li>Go to Roblox <strong>Settings</strong>.</li><li>Open the <strong>Robux</strong> menu and look for <strong>Transfer limit</strong>.</li><li>Kung wala ito, open <strong>My Transactions</strong>, piliin ang <strong>Robux Transfer</strong>, then add up what you received today and this month.</li><li>Remaining = limit minus natanggap mo na.</li></ol><p><strong>How it works:</strong> standard limit is <strong>500 Robux/day</strong> and <strong>1,000 Robux/month</strong>. With 2-Step Verification, eligible accounts may get up to 5,000/day and 10,000/month (not automatic). Kapag lampas sa limit, hindi papasok ang transfer. Limits can change.</p></div><label class="block rounded-2xl border border-red-300 bg-red-50/70 p-4 cursor-pointer select-none space-y-3">
                     <div class="flex items-start gap-3">
                         <input id="limit-confirm-checkbox" type="checkbox" onchange="updateWarningButtons()" class="mt-1 w-4 h-4 rounded border-red-400 text-red-600 focus:ring-red-500/40 cursor-pointer shrink-0" />
                         <div class="leading-tight">
@@ -854,7 +888,7 @@
                     <div class="border-t border-red-200/80 pt-2.5 flex items-start gap-2 text-[11px] text-red-900 leading-snug">
                         <span class="text-red-600 font-extrabold shrink-0">⚠️</span>
                         <span>
-                            Siguraduhing pasok sa daily limit mo ang Robux order. <strong class="text-red-700">Bawal na i-refund ang pera kapag na-send na namin ang Robux.</strong>
+                            Make sure pasok ang order sa <strong>daily at monthly limit</strong> mo. <strong>Once Robux is sent, hindi na ito mare-refund.</strong>
                         </span>
                     </div>
                 </label>
@@ -890,7 +924,7 @@
                 <label class="flex items-start gap-2.5 cursor-pointer select-none">
                     <input id="final-confirm-checkbox" type="checkbox" onchange="updateWarningButtons()" class="mt-0.5 w-4 h-4 rounded border-red-400 text-red-600 focus:ring-red-500/40 cursor-pointer shrink-0" />
                     <span class="text-xs font-bold text-slate-700 leading-snug">
-                        Na-check ko na ang <strong>daily limit</strong>, <strong>16+ years old</strong> na ang account ko, at <strong>tama ang Roblox username</strong> na ilalagay ko.
+                        I checked my <strong>age (16+)</strong> and <strong>daily/monthly limit</strong>, at <strong>tama ang Roblox username</strong> ko.
                     </span>
                 </label>
 
@@ -983,7 +1017,7 @@
     </div>
 
     <!-- Floating TikTok Contact Button (Circular Chatbot Style) -->
-    <a href="https://www.tiktok.com/@miyamura_izumi671" target="_blank" rel="noopener noreferrer" aria-label="Contact on TikTok" title="Contact @miyamura_izumi671 on TikTok" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-royal-600 to-navy-800 hover:from-royal-500 hover:to-navy-700 text-white shadow-2xl border border-white/20 flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <a href="https://www.tiktok.com/@kzmsh0p" target="_blank" rel="noopener noreferrer" aria-label="Contact on TikTok" title="Contact @kzmsh0p on TikTok" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-royal-600 to-navy-800 hover:from-royal-500 hover:to-navy-700 text-white shadow-2xl border border-white/20 flex items-center justify-center hover:scale-105 active:scale-95 transition">
         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
         </svg>
@@ -1260,7 +1294,7 @@
             const ageCheckbox = document.getElementById('age-confirm-checkbox');
             if (ageCheckbox) ageCheckbox.checked = false;
             updateWarningButtons();
-            openModal('age-warning-modal');
+            openModal(isAdminOnline ? 'age-warning-modal' : 'preorder-modal');
         }
 
         function updateWarningButtons() {
@@ -1984,6 +2018,7 @@
         }
 
         function applyAdminStatus() {
+            document.getElementById('buy-label').textContent = isAdminOnline ? 'Buy Now' : 'Pre-Order Now';
             const btn = document.getElementById('admin-status-btn');
             const dot = document.getElementById('admin-status-dot');
             const text = document.getElementById('admin-status-text');
@@ -2385,5 +2420,170 @@
         renderPackages();
         updateSummary();
     </script>
+<script>
+function showTab(t){
+  if(!document.getElementById('page-'+t)) t='home';
+  document.querySelectorAll('.tab-page').forEach(e=>e.classList.toggle('active',e.id==='page-'+t));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  try{ history.replaceState(null,'','#'+t); }catch(e){} window.scrollTo(0,0);
+  if(t==='orders') loadOrdersPage();
+  if(t==='me') loadMePage();
+}
+function orderDetail(o,i){
+  const e=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const status=String(o.status||'Pending'), l=status.toLowerCase(), bad=l.startsWith('cancel');
+  const step=l==='complete'?3:l==='in process'?2:1;
+  const color=bad?'#e11d48':step===3?'#059669':step===2?'#2563eb':'#d97706';
+  const label=bad?'❌ Cancelled':step===3?'✅ Complete':step===2?'⏳ In Process':'🕒 Pending';
+  const note=bad?(status.split(' - ')[1]||'Message support for details.'):step===3?'Your order has been sent. Thank you!':step===2?'Your order is being processed.':'Waiting for payment verification.';
+  const bar=bad?'':'<div class="grid grid-cols-3 gap-1">'+['Order placed','In Process','Complete'].map((t,n)=>`<div><div style="height:6px;border-radius:9px;background:${n<step?color:'rgba(100,116,139,.25)'}"></div><p class="text-[10px] text-slate-500 text-center">${t}</p></div>`).join('')+'</div>';
+  const row=(k,v)=>`<div><p class="text-[10px] text-slate-500 font-bold">${k}</p><p class="text-xs font-extrabold text-navy-900" style="word-break:break-all">${e(v)||'-'}</p>${v&&(k==='Order ID'||k==='Reference No.')?`<button type="button" data-copy="${e(v)}" onclick="copyText(this)" class="text-[11px] font-bold text-royal-600">📋 Copy</button>`:''}</div>`;
+  return `<article class="tile space-y-3" style="border-left:5px solid ${color}">
+  <div class="flex justify-between items-center gap-2"><p class="text-xs font-bold text-slate-500">${i===0?'Latest order':'Order'}</p><span class="text-[11px] font-extrabold text-white rounded-full px-3 py-1" style="background:${color}">${label}</span></div>
+  <div class="flex justify-between items-end gap-2"><p class="text-xl font-extrabold text-navy-900">💎 ${e(o.robux)}</p><p class="text-lg font-extrabold text-navy-900">${e(o.total)}</p></div>
+  ${bar}<p class="text-xs text-slate-600">${e(note)}</p>
+  <div class="grid grid-cols-2 gap-2">${row('Order ID',o.orderId)}${row('Date ordered',o.date)}${row('Roblox username',o.username)}${row('Payment method',o.method)}${row('Reference No.',String(o.ref||'').replace(/^'/,''))}${row('Robux to receive',o.robux)}</div></article>`;
+}
+async function refreshOrders(b){
+  b.disabled=true; b.textContent='⏳ Refreshing...';
+  await loadOrdersPage();
+  b.disabled=false; b.textContent='🔄 Refresh status';
+}
+function copyText(b){
+  navigator.clipboard.writeText(b.dataset.copy).then(()=>openToast('Copied!')).catch(()=>openToast('Hindi ma-copy. I-select na lang ang text.'));
+}
+async function loadOrdersPage(){
+  requireFreshLogin();
+  const list=document.getElementById('ord-list'), stats=document.getElementById('ord-stats');
+  stats.innerHTML='';
+  if(!currentUserEmail){ list.innerHTML='<button type="button" onclick="openLoginModal()" class="w-full py-3 rounded-xl bg-royal-600 text-white text-xs font-extrabold">Log in to see your orders</button>'; return; }
+  list.innerHTML='<p class="text-xs text-slate-500">Loading...</p>';
+  const email=currentUserEmail;
+  let orders=Object.values(recentOrders).filter(o=>(o.email||'').toLowerCase()===email.toLowerCase()).reverse(), failed=false;
+  try{
+    const d=await (await fetch(GAS_CHAT_URL,{method:'POST',body:JSON.stringify({action:'my_orders',email,idToken:getIdToken()})})).json();
+    if(d.ok&&Array.isArray(d.orders)) { if(d.orders.length) orders=d.orders; } else failed=true;
+  }catch(e){ failed=true; }
+  if(email!==currentUserEmail) return;
+  const st=o=>String(o.status||'Pending').toLowerCase();
+  const done=orders.filter(o=>st(o)==='complete'), cancel=orders.filter(o=>st(o).startsWith('cancel'));
+  const spend=done.reduce((a,o)=>a+(parseFloat(String(o.total).replace(/[^0-9.]/g,''))||0),0);
+  stats.innerHTML=[['Total orders',orders.length],['Complete',done.length],['Cancel',cancel.length],['Pending / In process',orders.length-done.length-cancel.length],['Total spend','₱'+spend.toFixed(2)]]
+    .map(([a,b])=>`<div class="tile"><p class="text-[10px] text-slate-500 font-bold">${a}</p><p class="text-lg font-extrabold text-navy-900">${b}</p></div>`).join('');
+  list.innerHTML=(failed?'<p class="text-xs text-rose-600 font-bold">Could not reach the server. Showing orders saved on this device only.</p>':'')+(orders.length?orders.map(orderDetail).join(''):'<div class="tile text-center"><p class="text-3xl">🛒</p><p class="text-sm font-extrabold text-navy-900">No orders yet</p><button type="button" onclick="showTab(\'topup\')" class="mt-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-royal-600 text-white">Top Up Now</button></div>');
+}
+function loadMePage(){
+  requireFreshLogin();
+  let u={}; try{ if(currentUserEmail) u=decodeJwtResponse(getIdToken()); }catch(e){}
+  const pic=document.getElementById('me-pic'); pic.classList.toggle('hidden',!u.picture); if(u.picture) pic.src=u.picture;
+  document.getElementById('me-name').textContent=currentUserEmail?(u.name||'Buyer'):'Guest';
+  document.getElementById('me-email').textContent=currentUserEmail||'Log in to see your profile.';
+  document.getElementById('me-login').style.display=currentUserEmail?'none':'';
+  document.getElementById('me-logout').style.display=currentUserEmail?'':'none';
+}
+function applySnow(){
+  const off=localStorage.getItem('kazuma_snow')==='off';
+  document.getElementById('snow-layer').style.display=off?'none':'';
+  document.getElementById('me-snow').textContent='🎆 Fireworks: '+(off?'OFF':'ON');
+}
+function toggleSnow(){ localStorage.setItem('kazuma_snow',localStorage.getItem('kazuma_snow')==='off'?'on':'off'); applySnow(); }
+new MutationObserver(()=>{ const a=document.querySelector('.tab-page.active'); if(a&&a.id==='page-orders') loadOrdersPage(); if(a&&a.id==='page-me') loadMePage(); })
+  .observe(document.getElementById('nav-account-label'),{childList:true,characterData:true,subtree:true});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+applySnow(); showTab(location.hash.slice(1)||'home');
+</script>
+
+<script>
+const PREFS=['kazuma_sound','kazuma_rblx','kazuma_pay','kazuma_big','kazuma_trees','kazuma_snow'];
+function applyPrefs(){
+  const big=localStorage.getItem('kazuma_big')==='on', off=localStorage.getItem('kazuma_trees')==='off';
+  document.querySelector('main').style.zoom=big?1.12:'';
+  document.querySelectorAll('div[aria-hidden="true"].fixed.bottom-0').forEach(e=>e.style.display=off?'none':'');
+  document.getElementById('me-big').textContent='🔠 Text size: '+(big?'Large':'Normal');
+  document.getElementById('me-trees').textContent='🎊 New Year decorations: '+(off?'OFF':'ON');
+  document.getElementById('me-sound').textContent='🔊 Sound: '+(localStorage.getItem('kazuma_sound')==='off'?'OFF':'ON');
+  document.getElementById('me-rblx').value=localStorage.getItem('kazuma_rblx')||'';
+  document.getElementById('me-pay').value=localStorage.getItem('kazuma_pay')||'GCash';
+}
+function fillTopUp(){
+  const u=localStorage.getItem('kazuma_rblx'), pay=localStorage.getItem('kazuma_pay'), input=document.getElementById('roblox-username');
+  if(u&&!input.value){ input.value=u; handleUsernameInput(); }
+  if(pay) selectPayment(pay);
+}
+function togglePref(k){
+  const flip={kazuma_big:['on','off'],kazuma_trees:['off','on'],kazuma_sound:['off','on']}[k];
+  localStorage.setItem(k,localStorage.getItem(k)===flip[0]?flip[1]:flip[0]); applyPrefs();
+}
+function saveBuySetup(){
+  localStorage.setItem('kazuma_rblx',document.getElementById('me-rblx').value.trim().replace(/^@/,''));
+  localStorage.setItem('kazuma_pay',document.getElementById('me-pay').value);
+  document.getElementById('roblox-username').value=''; fillTopUp(); openToast('Saved!');
+}
+function clearPrefs(){ PREFS.forEach(k=>localStorage.removeItem(k)); applyPrefs(); applySnow(); openToast('Settings cleared.'); }
+applyPrefs(); window.addEventListener('load',fillTopUp);
+</script>
+<script>
+(function(){
+  const sides=document.querySelectorAll('div[aria-hidden="true"].fixed.bottom-0');
+  sides.forEach((d,i)=>{ d.innerHTML='<div class="ny2"><b style="font-size:15px;letter-spacing:4px">'+(i?'NEW YEAR':'HAPPY')+'</b><b style="font-size:34px">2027</b></div>'; });
+  const layer=document.getElementById('snow-layer'), c=document.createElement('canvas'), x=c.getContext('2d');
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%'; layer.appendChild(c);
+  const phone=matchMedia('(max-width: 768px)').matches;
+  let w=0, busy=0, prev=0;
+  const size=()=>{ if(phone&&innerWidth===w) return; w=innerWidth; c.width=innerWidth; c.height=phone?Math.max(screen.height,innerHeight):innerHeight; }; size(); addEventListener('resize',size);
+  addEventListener('scroll',()=>{ busy=performance.now(); },{passive:true});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let parts=[], rockets=[], last=0;
+  const R=(a,b)=>a+Math.random()*(b-a), hue=()=>R(0,360);
+  const spark=(px,py,vx,vy,h,life,r,g)=>parts.push({x:px,y:py,vx,vy,h,life,max:life,r,g});
+  const launch=()=>rockets.push({x:c.width*R(.1,.9),y:c.height,ty:c.height*R(.1,.45),h:hue()});
+  function burst(px,py,h){
+    const n=phone?28:80;
+    for(let i=0;i<n;i++){ const a=i/n*6.283, v=i%2?R(3.5,4.5):R(1,3); spark(px,py,Math.cos(a)*v,Math.sin(a)*v,i%2?h:h+60,R(50,85),R(1.5,3),.04); }
+  }
+  launch(); launch();
+  (function draw(t){
+    requestAnimationFrame(draw);
+    if(layer.style.display==='none') return;
+    if(phone&&(t-busy<200||t-prev<32)) return;
+    prev=t;
+    x.globalCompositeOperation='destination-out'; x.fillStyle='rgba(0,0,0,.22)'; x.fillRect(0,0,c.width,c.height);
+    x.globalCompositeOperation='lighter';
+    if(t-last>(phone?1800:650)){ last=t; launch(); }
+    rockets=rockets.filter(r=>{ r.y-=9; spark(r.x,r.y,R(-.3,.3),R(.5,1.5),45,18,2,0); if(r.y>r.ty) return true; burst(r.x,r.y,r.h); return false; });
+    const trees=sides.length&&sides[0].style.display!=='none'&&c.width>=640;
+    if(trees) [50,c.width-50].forEach(px=>{ for(let i=0;i<3;i++) spark(px,c.height-70,R(-1.5,1.5),R(-8,-4),(t/15+i*40)%360,R(40,65),R(1.5,2.5),.16); });
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=.98; p.life--;
+      const a=p.life/p.max;
+      if(!phone){ x.fillStyle=`hsla(${p.h},100%,60%,${a*.25})`; x.beginPath(); x.arc(p.x,p.y,p.r*3,0,6.283); x.fill(); }
+      x.fillStyle=`hsla(${p.h},100%,70%,${a})`; x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fill(); }
+  })(0);
+})();
+</script>
+<script>
+(function(){
+  let ac, over=null;
+  const SEL='button,a,summary,select,input[type="checkbox"],[onclick]';
+  function beep(f1,f2,dur,vol){
+    if(!ac||ac.state!=='running'||localStorage.getItem('kazuma_sound')==='off') return;
+    const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;
+    o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur);
+  }
+  const find=e=>e.target.closest&&e.target.closest(SEL);
+  const usable=el=>el&&!el.disabled&&!el.classList.contains('modal-backdrop');
+  document.addEventListener('click',async e=>{
+    if(!usable(find(e))) return;
+    try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state!=='running') await ac.resume(); beep(720,1080,.09,.12); }catch(err){}
+  },true);
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)
+    document.addEventListener('mouseover',e=>{
+      const el=find(e); if(el===over) return; over=el;
+      if(usable(el)) beep(1400,1500,.04,.04);
+    });
+})();
+</script>
 </body>
 </html>
