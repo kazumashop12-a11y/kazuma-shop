@@ -767,7 +767,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
             </div>
             <div class="p-5 space-y-4 overflow-y-auto">
                 <div class="flex gap-2">
-                    <input id="track-input" type="text" placeholder="Order ID (e.g. KZ-2026-1234)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
+                    <input id="track-input" type="text" placeholder="Order ID (e.g. KZ-270102-113652-48)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500/40" />
                     <button type="button" onclick="lookupOrder()" class="px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold transition shrink-0">Search</button>
                 </div>
 
@@ -954,7 +954,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
             </div>
             <div class="p-5 space-y-4 text-center">
                 <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 font-semibold">
-                    Complete na ang order mong <strong id="vouch-order-id" class="text-navy-900">KZ-2026-XXXX</strong> (<span id="vouch-order-robux">50 Robux</span>)!<br />
+                    Complete na ang order mong <strong id="vouch-order-id" class="text-navy-900">KZ-XXXXXX-XXXXXX-XX</strong> (<span id="vouch-order-robux">50 Robux</span>)!<br />
                     <span class="text-[11px] font-medium text-emerald-700">Mag-rate muna (1–5 stars) bago ka makapag-order ulit.</span>
                 </div>
 
@@ -1757,7 +1757,9 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
                 if (usernameInput) usernameInput.focus();
                 return;
             }
-            const orderId = 'KZ-2026-' + Math.floor(1000 + Math.random() * 9000);
+            // Order ID mula sa petsa at oras: KZ-YYMMDD-HHMMSS-XX
+            const d = new Date(), p2 = n => String(n).padStart(2, '0');
+            const orderId = 'KZ-' + p2(d.getFullYear() % 100) + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + '-' + p2(Math.floor(Math.random() * 100));
             const dateStr = new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
             const totalStr = formatPHP(selectedAmount * RATE_PER_ROBUX);
             const refStr = detectedRefNumber || 'Pending manual check (SS attached)';
@@ -1926,7 +1928,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
             if (recentOrders[id]) {
                 res.innerHTML = renderOrderCard(recentOrders[id]);
             } else {
-                res.innerHTML = `<div class="font-bold text-rose-600">Order ID not found.</div><div class="text-slate-500">I-check ang format (e.g. KZ-2026-1234).</div>`;
+                res.innerHTML = `<div class="font-bold text-rose-600">Order ID not found.</div><div class="text-slate-500">I-check ang format (e.g. KZ-270102-113652-48).</div>`;
             }
         }
 
@@ -1968,7 +1970,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
         function getInstantBotReply(msg) {
             const q = msg.toLowerCase();
             if (/(hour|oras|tagal|hanggang ngayon|wala pa rin|wala parin|busy|matagal)/.test(q)) {
-                return `Pasensya na sa paghihintay! Baka <strong>busy pa o naka-rest ang admin</strong> kaya hindi pa ito naise-send sa iyong Roblox account. I-send mo lang dito ang <strong>Order ID (KZ-2026-XXXX)</strong> o screenshot mo para ma-prioritize agad pagka-online!`;
+                return `Pasensya na sa paghihintay! Baka <strong>busy pa o naka-rest ang admin</strong> kaya hindi pa ito naise-send sa iyong Roblox account. I-send mo lang dito ang <strong>Order ID (KZ-XXXXXX-XXXXXX-XX)</strong> o screenshot mo para ma-prioritize agad pagka-online!`;
             }
             if (/(rate|price|presyo|magkano|cost|how much|php|rbx)/.test(q)) {
                 return `Fix rate namin ay <strong>₱0.65 per Robux</strong> (zero fees)!<br>• 50 Robux = ₱32.50<br>• 100 Robux = ₱65.00<br>• 500 Robux = ₱325.00<br>• 1,000 Robux = ₱650.00`;
@@ -1983,7 +1985,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
                 const statusNote = isAdminOnline
                     ? `Normal processing time ay <strong>1–5 minutes</strong>.`
                     : `Naka-<strong>Offline / Rest</strong> ang admin ngayon — ipo-process agad ito pagka-online!`;
-                return `${statusNote} I-check ang <strong>KZ-2026-XXXX</strong> Order ID mo sa <strong>Track Order</strong> button sa itaas.`;
+                return `${statusNote} I-check ang <strong>KZ-XXXXXX-XXXXXX-XX</strong> Order ID mo sa <strong>Track Order</strong> button sa itaas.`;
             }
             if (/(refund|mali|wrong|cancel|palit|change)/.test(q)) {
                 return `Kung nagkamali ng username o kailangan ng refund, i-send agad dito ang <strong>Order ID</strong> at tamang Roblox username habang <em>Pending</em> pa ang order mo.`;
@@ -2030,7 +2032,7 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
                 showTypingIndicator();
                 setTimeout(() => {
                     removeTypingIndicator();
-                    appendChatBubble(`Na-receive namin ang photo mo! Kung payment screenshot o issue ito, paki-send na rin ang <strong>Order ID (KZ-2026-XXXX)</strong> para ma-check agad ng admin.`, false);
+                    appendChatBubble(`Na-receive namin ang photo mo! Kung payment screenshot o issue ito, paki-send na rin ang <strong>Order ID (KZ-XXXXXX-XXXXXX-XX)</strong> para ma-check agad ng admin.`, false);
                 }, 700);
             };
             reader.readAsDataURL(file);
