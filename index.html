@@ -1556,11 +1556,12 @@ body.dark-mode #vouch-order-id{color:#064e3b!important}
                             }
                         }
                         if (!foundRef) {
-                            const mayaHyphen = upperText.match(/\b([A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3})\b/);
+                            // Dapat may numero, para hindi mapagkamalang Ref ID ang pangalan (hal. FROM RHIZ JOHN MAYA)
+                            const mayaHyphen = (upperText.match(/\b[A-Z0-9]{4}(?:[\-\s][A-Z0-9]{4}){2,3}\b/g) || []).find(x => /\d/.test(x));
                             const mayaAlphaNum = upperText.match(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10,20}\b/);
                             const mayaNumeric = upperText.match(/\b(\d{10,16})\b/);
                             if (mayaHyphen) {
-                                foundRef = mayaHyphen[1].replace(/[\s\-]/g, '');
+                                foundRef = mayaHyphen.replace(/[\s\-]/g, '');
                             } else if (mayaAlphaNum) {
                                 foundRef = mayaAlphaNum[0];
                             } else if (mayaNumeric) {
